@@ -22,11 +22,10 @@
 </p>
 
 <a href="https://fmicon.dev/icons">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/showcase-dark.png">
-    <img src=".github/assets/showcase-light.png" alt="Ten fmicon icons in the linear, bold, duotone and glass styles" width="820">
-  </picture>
+  <img src=".github/assets/styles-demo.gif" alt="Six fmicon icons shown in all 9 styles. Each column pops in turn, then the Color icons squash and bounce as a cursor hovers them" width="820">
 </a>
+
+<sub>If fmicon saves you time, a ⭐ helps other people find it.</sub>
 
 </div>
 
@@ -287,7 +286,7 @@ Run the website on your computer:
 
 ```sh
 git clone https://github.com/Kakahaja07/fmicon.git
-cd fmicons
+cd fmicon
 npm install
 npm run dev   # open http://localhost:3000
 ```
