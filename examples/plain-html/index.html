@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>fmicon — Plain HTML Example</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 640px;
+      margin: 40px auto;
+      padding: 0 16px;
+      color: #111827;
+      line-height: 1.5;
+    }
+
+    h1 { font-size: 1.5rem; margin-bottom: 0.25rem; }
+    h2 { font-size: 1.1rem; margin-top: 2rem; }
+    p  { color: #4b5563; }
+
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-top: 12px;
+    }
+
+    /* CSS filters recolor SVGs inside standard <img> tags without CORS issues */
+    .blue   { filter: invert(27%) sepia(91%) saturate(2352%) hue-rotate(213deg) brightness(96%) contrast(94%); }
+    .green  { filter: invert(48%) sepia(79%) saturate(456%) hue-rotate(93deg) brightness(95%) contrast(92%); }
+    .red    { filter: invert(24%) sepia(89%) saturate(3561%) hue-rotate(348deg) brightness(91%) contrast(93%); }
+    .purple { filter: invert(25%) sepia(83%) saturate(3469%) hue-rotate(266deg) brightness(91%) contrast(98%); }
+  </style>
+</head>
+<body>
+  <h1>fmicon — Plain HTML Example</h1>
+  <p>Loading SVG icons directly from the fmicon CDN with no build step.</p>
+
+  <!-- 1. Basic icons & styles loaded via <img> -->
+  <h2>1. Basic CDN Icons</h2>
+  <div class="row">
+    <img src="https://cdn.fmicon.dev/svg/linear/home.svg" alt="Home (Linear)" width="24" height="24" />
+    <img src="https://cdn.fmicon.dev/svg/linear/search-normal.svg" alt="Search (Linear)" width="24" height="24" />
+        <img src="https://cdn.fmicon.dev/svg/linear/home.svg" alt="Home (Linear)" width="24" height="24" />
+
+  </div>
+
+  <!-- 2. Size variations -->
+  <h2>2. Changing Sizes</h2>
+  <div class="row">
+    <img src="https://cdn.fmicon.dev/svg/linear/home.svg" alt="16px" width="16" height="16" />
+    <img src="https://cdn.fmicon.dev/svg/linear/home.svg" alt="24px" width="24" height="24" />
+    <img src="https://cdn.fmicon.dev/svg/linear/home.svg" alt="32px" width="32" height="32" />
+    <img src="https://cdn.fmicon.dev/svg/linear/home.svg" alt="48px" width="48" height="48" />
+  </div>
+
+  <!-- 3. Colour variations -->
+  <h2>3. Changing Colours</h2>
+  <div class="row">
+    <img class="blue" src="https://cdn.fmicon.dev/svg/linear/home.svg" alt="Blue home" width="28" height="28" />
+    <img class="green" src="https://cdn.fmicon.dev/svg/linear/home.svg" alt="Green home" width="28" height="28" />
+    <img class="red" src="https://cdn.fmicon.dev/svg/linear/home.svg" alt="Red home" width="28" height="28" />
+    <img class="purple" src="https://cdn.fmicon.dev/svg/linear/home.svg" alt="Purple home" width="28" height="28" />
+  </div>
+</body>
+</html>
