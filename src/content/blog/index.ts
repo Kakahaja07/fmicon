@@ -31,7 +31,7 @@ export const blogAuthor = { name: "Prashant Sharma", avatar: "/prashant.jpg" };
 export const blogIntro = {
   eyebrow: "Blog",
   title: "Guides for Icons, SVG and Better Interfaces",
-  sub: "Plain-English guides on using icons well: formats, frameworks, accessibility and design. Tested on the 891 icons in fmicon.",
+  sub: "Plain-English guides on using icons well: formats, frameworks, accessibility and design. Tested on the 1,021 icons in fmicon.",
 };
 
 const decode = (s: string) =>

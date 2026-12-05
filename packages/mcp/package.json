@@ -1,7 +1,7 @@
 {
   "name": "fmicon-mcp",
   "version": "1.0.0",
-  "description": "MCP server for fmicon: let Claude, Cursor, VS Code and other AI assistants search 891 free icons and paste ready code.",
+  "description": "MCP server for fmicon: let Claude, Cursor, VS Code and other AI assistants search 1,021 free icons and paste ready code.",
   "type": "module",
   "bin": {
     "fmicon-mcp": "index.js"

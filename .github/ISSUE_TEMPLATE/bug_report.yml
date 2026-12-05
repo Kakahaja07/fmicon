@@ -1,0 +1,36 @@
+name: Report a problem
+description: An icon looks wrong, a link is broken, or a package doesn't work.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Please search the open issues first — if someone
+        already reported this, add a 👍 to their issue instead.
+  - type: input
+    id: icon
+    attributes:
+      label: Icon name and style
+      description: Copy it from the icon's address on fmicon.dev/icons, if this is about one icon.
+      placeholder: "arrow-circle-right in bold"
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect, and what did you see?
+      placeholder: "The arrow points left in the glass style, but it points right in linear."
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where did it happen?
+      description: The website, or a package and its version.
+      placeholder: "fmicon-react@1.4.0 / fmicon.dev/icons"
+    validations:
+      required: true
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot
+      description: Drag a picture here if you have one. It helps a lot.

@@ -93,7 +93,7 @@ You need [Node.js](https://nodejs.org) 22 or newer.
 
 ```sh
 git clone https://github.com/Kakahaja07/fmicon.git
-cd fmicons
+cd fmicon
 npm install
 npm run dev
 ```
@@ -113,7 +113,7 @@ Open http://localhost:3000. The page reloads on its own when you save a file.
 | The README pictures | `scripts/build-readme-assets.mjs` |
 
 ```text
-fmicons/
+fmicon/
 ├── src/
 │   ├── content/      text for the site, docs and articles
 │   ├── components/   the parts each page is built from
