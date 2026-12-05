@@ -292,6 +292,7 @@ npm run dev   # open http://localhost:3000
 ```
 
 The **[contributing guide](CONTRIBUTING.md)** has every command, a map of where things are, and the steps for sending a pull request.
+See the [changelog](CHANGELOG.md) for a history of releases and updates.
 
 ## Licence
 
