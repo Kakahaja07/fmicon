@@ -10,7 +10,7 @@
 
 </div>
 
-fmicon MCP is an [MCP](https://modelcontextprotocol.io) server. It lets AI tools like Claude Code, the Claude app, Cursor, VS Code, Windsurf and Codex search the 891 free fmicon icons and write the code for you, in any of 8 styles.
+fmicon MCP is an [MCP](https://modelcontextprotocol.io) server. It lets AI tools like Claude Code, the Claude app, Cursor, VS Code, Windsurf and Codex search the 1,021 free fmicon icons and write the code for you, in any of 9 styles.
 
 Ask things like:
 

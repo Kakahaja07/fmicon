@@ -1,0 +1,25 @@
+name: Ask for an icon
+description: Need an icon fmicon doesn't have yet? Tell us about it.
+title: "[Icon request]: "
+labels: ["icon request"]
+body:
+  - type: input
+    id: icon
+    attributes:
+      label: The icon you need
+      placeholder: "a shopping basket / a QR code"
+    validations:
+      required: true
+  - type: textarea
+    id: use
+    attributes:
+      label: Where would you use it?
+      description: This helps us draw it the right way and pick the right name.
+    validations:
+      required: true
+  - type: input
+    id: reference
+    attributes:
+      label: A link to a similar icon
+      description: Optional, if you have one.
+      placeholder: "https://…"
