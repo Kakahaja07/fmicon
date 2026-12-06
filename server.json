@@ -7,7 +7,15 @@
     "url": "https://github.com/Kakahaja07/fmicon",
     "source": "github"
   },
-  "version": "1.0.0",
+  "version": "1.0.1",
+  "websiteUrl": "https://fmicon.dev/mcp",
+  "icons": [
+    {
+      "src": "https://fmicon.dev/favicon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"]
+    }
+  ],
   "remotes": [
     {
       "type": "streamable-http",
