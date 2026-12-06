@@ -1,5 +1,5 @@
 // fmicon MCP tools, shared by the hosted server (worker.js, https://mcp.fmicon.dev/mcp)
-// and the local one (index.js, stdio). Search the 891 icons and return ready-to-paste code.
+// and the local one (index.js, stdio). Search the 1,021 icons and return ready-to-paste code.
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { toSvg } from "fmicon";
 import { icons } from "fmicon/all";
@@ -223,6 +223,7 @@ export function createServer(options = {}) {
       title: "Search icons",
       description:
         "Search the 891 free fmicon icons by name, meaning or UI purpose (e.g. 'settings', 'delete', 'user profile', 'arrow right'). Returns the best matches with their component name and page link. Call get_icon next for the code.",
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
       inputSchema: {
         query: z.string().min(1).describe("What the icon is for, e.g. 'gear', 'logout', 'shopping cart'"),
         limit: z.number().int().min(1).max(50).default(10).describe("How many results, 1 to 50"),
@@ -242,6 +243,7 @@ export function createServer(options = {}) {
       title: "Get icon code",
       description:
         "Get ready-to-paste code for one fmicon icon: raw SVG, React, React Native, Vue, Svelte, vanilla JS or a CDN link. Choose a style, size, colour and stroke width. Includes the install command.",
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
       inputSchema: {
         name: z.string().min(1).describe("Icon name from search_icons, e.g. 'setting-2'. A plain word like 'gear' also works."),
         format: formatEnum.default("svg").describe("svg, react, react-native, vue, svelte, js (vanilla) or cdn"),
@@ -273,6 +275,7 @@ export function createServer(options = {}) {
       title: "Match icons to UI labels",
       description:
         "Pick one icon for each label in a UI at once, e.g. a sidebar or toolbar: ['Dashboard', 'Settings', 'Log out']. Returns the best icon and component name for each.",
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
       inputSchema: {
         labels: z.array(z.string().min(1)).min(1).max(40).describe("The button or menu labels that need icons"),
       },
@@ -288,7 +291,7 @@ export function createServer(options = {}) {
 
   server.registerTool(
     "list_styles",
-    { title: "List icon styles", description: "The 9 fmicon styles and when to use each one.", inputSchema: {} },
+    { title: "List icon styles", description: "The 9 fmicon styles and when to use each one.", annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }, inputSchema: {} },
     async () => text(STYLES.map((st) => `- ${st}: ${STYLE_NOTES[st]}`).join("\n")),
   );
 
@@ -297,6 +300,7 @@ export function createServer(options = {}) {
     {
       title: "List icon categories",
       description: "The icon categories with counts. Pass a category to list its icon names.",
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
       inputSchema: { category: z.string().optional().describe("A category label or slug, e.g. 'Arrow' or 'users'") },
     },
     async ({ category }) => {
