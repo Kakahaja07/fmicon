@@ -218,7 +218,7 @@ export const story = {
   // PLACEHOLDER story: rewrite these paragraphs in your own words
   paragraphs: [
     "I was an icon hoarder. Thousands of SVGs across a dozen sets, and finding the right one took longer every week.",
-    "So I gathered one set, gave every icon eight styles, and made it searchable in a single place.",
+    "So I gathered one set, gave every icon nine styles, and made it searchable in a single place.",
     "Then I gave it away. fmicon is free and open source, so you can use it in anything you build, and help make it better.",
   ],
   makers: [{ name: "Prashant Sharma", role: "Maker", initial: "P", emoji: "🧑‍💻", image: "/prashant.jpg", colors: ["#ffd29a", "#ff8f6b"] as const }],
@@ -230,13 +230,13 @@ export const story = {
 export const features = {
   title: "All the icon basics, and a lot more",
   intro: {
-    text: "Fast search, eight styles, live recolouring, and code for every framework you use. All of it free and open source.",
+    text: "Fast search, nine styles, live recolouring, and code for every framework you use. All of it free and open source.",
     link: { label: "Browse the icons", href: "/icons" },
   },
   cards: {
     styles: {
       title: `${spelled(STYLES)} styles of every icon`,
-      description: "Linear, bold, twotone, bulk, outline, broken, glass and duotone. Switch with one key.",
+      description: "Linear, bold, twotone, bulk, outline, broken, glass, duotone and color. Switch with one key.",
     },
     ai: {
       title: "Made for AI coding tools",
