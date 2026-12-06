@@ -1,15 +1,16 @@
 {
   "name": "fmicon-svg",
   "version": "1.4.0",
-  "description": "1021 icons as plain SVG files in 9 styles (plus glass-light).",
+  "description": "1,021 free icons as plain SVG files in 9 styles, plus 39 payment logos.",
   "keywords": [
     "icons",
     "svg",
-    "fmicon",
-    "icon-library",
     "svg-icons",
+    "free-icons",
+    "icon-library",
     "ui-icons",
-    "svg-icons"
+    "payment-icons",
+    "fmicon"
   ],
   "license": "MIT",
   "homepage": "https://fmicon.dev",

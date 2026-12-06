@@ -1,5 +1,6 @@
 {
   "name": "fmicon-mcp",
+  "mcpName": "io.github.Kakahaja07/fmicon",
   "version": "1.0.0",
   "description": "MCP server for fmicon: let Claude, Cursor, VS Code and other AI assistants search 1,021 free icons and paste ready code.",
   "type": "module",
@@ -9,6 +10,7 @@
   "main": "index.js",
   "files": [
     "index.js",
+    "server.js",
     "README.md"
   ],
   "engines": {
@@ -25,6 +27,7 @@
     "mcp-server",
     "icons",
     "svg-icons",
+    "free-icons",
     "fmicon",
     "claude",
     "cursor",

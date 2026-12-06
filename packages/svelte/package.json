@@ -1,16 +1,19 @@
 {
   "name": "fmicon-svelte",
   "version": "1.4.0",
-  "description": "A Svelte component for the 1021 fmicon.",
+  "description": "1,021 free icons in 9 styles with payment logos, for Svelte 4 and 5.",
   "keywords": [
     "icons",
     "svg",
-    "fmicon",
-    "icon-library",
     "svg-icons",
+    "free-icons",
+    "icon-library",
     "ui-icons",
+    "payment-icons",
     "svelte",
-    "svelte-icons"
+    "svelte-icons",
+    "typescript",
+    "fmicon"
   ],
   "license": "MIT",
   "homepage": "https://fmicon.dev",

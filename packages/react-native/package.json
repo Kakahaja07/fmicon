@@ -1,16 +1,19 @@
 {
   "name": "fmicon-react-native",
   "version": "1.4.0",
-  "description": "1021 icons as React Native components (react-native-svg).",
+  "description": "1,021 free icons in 9 styles with payment logos, as React Native components using react-native-svg.",
   "keywords": [
     "icons",
     "svg",
-    "fmicon",
-    "icon-library",
     "svg-icons",
+    "free-icons",
+    "icon-library",
     "ui-icons",
+    "payment-icons",
     "react-native",
-    "react-native-svg"
+    "react-native-svg",
+    "typescript",
+    "fmicon"
   ],
   "license": "MIT",
   "homepage": "https://fmicon.dev",

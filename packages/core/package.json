@@ -1,16 +1,19 @@
 {
   "name": "fmicon",
   "version": "1.4.0",
-  "description": "1021 icons as framework-free data, plus a toSvg() helper.",
+  "description": "1,021 free icons in 9 styles with payment logos, as framework-free data plus a toSvg() helper. Includes an MCP server for coding agents.",
   "keywords": [
     "icons",
     "svg",
-    "fmicon",
+    "svg-icons",
+    "free-icons",
     "icon-library",
-    "svg-icons",
     "ui-icons",
-    "svg-icons",
-    "vanilla-js"
+    "payment-icons",
+    "vanilla-js",
+    "typescript",
+    "mcp",
+    "fmicon"
   ],
   "license": "MIT",
   "homepage": "https://fmicon.dev",
