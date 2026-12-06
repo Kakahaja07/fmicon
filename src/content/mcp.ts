@@ -100,7 +100,7 @@ export const mcpPage = {
       { name: "search_icons", icon: "search", text: "Finds icons by name or meaning, so \"gear\" or \"delete\" lands on the right one.", call: 'search_icons("gear")', result: "setting-2, setting, setting-3" },
       { name: "get_icon", icon: "code", text: "Writes the code for one icon in SVG, React, React Native, Vue, Svelte, JS or a CDN link.", call: 'get_icon("lock", "react")', result: '<Lock size={24} />' },
       { name: "match_icons", icon: "grid", text: "Picks an icon for every item in a menu or toolbar at once.", call: 'match_icons(["Team", "Billing"])', result: "people, card" },
-      { name: "list_styles", icon: "brush", text: "Explains the 8 styles and when to use each one.", call: "list_styles()", result: "linear, bold, glass…" },
+      { name: "list_styles", icon: "brush", text: "Explains the 9 styles and when to use each one.", call: "list_styles()", result: "linear, bold, glass…" },
       { name: "list_categories", icon: "layer", text: "Browses the 31 categories, from arrows to weather.", call: 'list_categories("Weather")', result: "cloud, sun, wind…" },
     ] as Array<{ name: string; icon: "search" | "code" | "grid" | "brush" | "layer"; text: string; call: string; result: string }>,
   },
