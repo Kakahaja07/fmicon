@@ -176,6 +176,52 @@ function packageSections(fw: DocId, label: string): DocSection[] {
     });
   }
 
+  if (fw === "react") {
+    sections.push({
+      id: "nextjs",
+      title: "Next.js App Router",
+      text: [
+        "Icons render plain SVG without hooks or browser APIs, so you can import and render them directly in Server Components without adding `\"use client\"`.",
+        "Only add `\"use client\"` when the surrounding component itself needs interactivity, state, or event handlers — such as an icon-only button.",
+      ],
+      code: [
+        {
+          title: "Server Component (app/page.tsx)",
+          code: `import { Home, SearchNormal } from "fmicon-react";
+
+export default function Page() {
+  return (
+    <header>
+      <Home size={20} variant="duotone" />
+      <SearchNormal size={20} />
+    </header>
+  );
+}`,
+        },
+        {
+          title: "Interactive Client Component (app/RefreshButton.tsx)",
+          code: `"use client";
+
+import { Refresh } from "fmicon-react";
+
+export function RefreshButton({ onRefresh }: { onRefresh: () => void }) {
+  return (
+    <button
+      type="button"
+      aria-label="Refresh items"
+      onClick={onRefresh}
+      className="text-slate-600 hover:text-blue-600"
+    >
+      <Refresh size={20} />
+    </button>
+  );
+}`,
+        },
+      ],
+      tip: "Import only the individual icons you use (e.g. `import { Home } from \"fmicon-react\"`) rather than namespace imports so your Next.js bundle stays small.",
+    });
+  }
+
   sections.push(
     {
       id: "props",
