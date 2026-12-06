@@ -222,7 +222,7 @@ export function createServer(options = {}) {
     {
       title: "Search icons",
       description:
-        "Search the 891 free fmicon icons by name, meaning or UI purpose (e.g. 'settings', 'delete', 'user profile', 'arrow right'). Returns the best matches with their component name and page link. Call get_icon next for the code.",
+        "Search the 1,021 free fmicon icons by name, meaning or UI purpose (e.g. 'settings', 'delete', 'user profile', 'arrow right'). Returns the best matches with their component name and page link. Call get_icon next for the code.",
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
       inputSchema: {
         query: z.string().min(1).describe("What the icon is for, e.g. 'gear', 'logout', 'shopping cart'"),
