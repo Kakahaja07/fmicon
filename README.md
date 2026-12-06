@@ -294,6 +294,12 @@ npm run dev   # open http://localhost:3000
 The **[contributing guide](CONTRIBUTING.md)** has every command, a map of where things are, and the steps for sending a pull request.
 See the [changelog](CHANGELOG.md) for a history of releases and updates.
 
+## MCP server
+
+[![fmicon MCP connector](https://glama.ai/mcp/connectors/io.github.Kakahaja07/fmicon/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.Kakahaja07/fmicon)
+
+fmicon has a hosted MCP server at https://mcp.fmicon.dev/mcp so coding agents can search icons and write the code. See https://fmicon.dev/mcp for setup.
+
 ## Licence
 
 The code is free under the [MIT licence](LICENSE). The glass, duotone and color styles, and the icons in the AI & Dev, Science & Nature and Everyday categories, were made for this project.
