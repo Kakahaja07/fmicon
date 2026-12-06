@@ -48,6 +48,9 @@ function McpPage() {
           <p className={s.eyebrow}>{mcpPage.eyebrow}</p>
           <h1 className={s.h1}>{titleCase(mcpPage.title)}</h1>
           <p className={s.sub}>{mcpPage.sub}</p>
+          <p className={s.sub}>
+            Listed on <a href="https://glama.ai/mcp/connectors/io.github.Kakahaja07/fmicon">Glama</a> and the official MCP Registry as io.github.Kakahaja07/fmicon.
+          </p>
         </header>
 
         <McpClients />
