@@ -298,7 +298,7 @@ See the [changelog](CHANGELOG.md) for a history of releases and updates.
 
 [![fmicon MCP connector](https://glama.ai/mcp/connectors/io.github.Kakahaja07/fmicon/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.Kakahaja07/fmicon)
 
-fmicon has a hosted MCP server at https://mcp.fmicon.dev/mcp so coding agents can search icons and write the code. See https://fmicon.dev/mcp for setup.
+fmicon ships an MCP (Model Context Protocol) server so coding agents like Claude Code, Cursor, VS Code and Codex can search icons and write the code for you. The hosted server runs at https://mcp.fmicon.dev/mcp with no account or API key, and the same server runs locally from packages/mcp. Tools: search_icons, get_icon, match_icons, list_styles and list_categories. Setup guide: https://fmicon.dev/mcp. It is listed in the official MCP Registry as io.github.Kakahaja07/fmicon.
 
 ## Licence
 
