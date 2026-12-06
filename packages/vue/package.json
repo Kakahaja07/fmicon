@@ -1,17 +1,20 @@
 {
   "name": "fmicon-vue",
   "version": "1.4.0",
-  "description": "1021 icons as Vue 3 components.",
+  "description": "1,021 free icons in 9 styles with payment logos, as tree-shakeable Vue 3 components.",
   "keywords": [
     "icons",
     "svg",
-    "fmicon",
-    "icon-library",
     "svg-icons",
+    "free-icons",
+    "icon-library",
     "ui-icons",
+    "payment-icons",
     "vue",
     "vue3",
-    "vue-icons"
+    "vue-icons",
+    "typescript",
+    "fmicon"
   ],
   "license": "MIT",
   "homepage": "https://fmicon.dev",
