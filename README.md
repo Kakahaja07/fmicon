@@ -302,6 +302,8 @@ fmicon ships an MCP (Model Context Protocol) server so coding agents like Claude
 
 ## Licence
 
+Licence: code and packages are MIT. Icon artwork is adapted from 7000 Free UI Icons by Cristian Muñoz, licensed CC BY 4.0, shared with credit. Keep the licence notice when you redistribute the icon files. No credit is needed inside your app interface.
+
 The code is free under the [MIT licence](LICENSE). The glass, duotone and color styles, and the icons in the AI & Dev, Science & Nature and Everyday categories, were made for this project.
 
 **Brand and payment logos.** The icons in the Brands category (Figma, Slack, YouTube, Bitcoin…) and the [payment logos](https://fmicon.dev/icons/payments) (Visa, Mastercard, PayPal…) are trademarks of their owners. The MIT licence covers the files, not the marks. Use a logo only to point to that product or to show which payment methods you accept, and follow the owner's brand rules.
