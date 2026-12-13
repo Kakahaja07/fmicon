@@ -98,7 +98,7 @@ export const nav = {
     { label: "Packages", href: "/packages", id: "packages", page: true },
     { label: "Blog", href: "/blog", id: "blog", page: true },
   ] satisfies NavLink[] as NavLink[],
-  cta: { label: "Star on GitHub", href: REPO },
+  cta: { label: "★ Star on GitHub", href: REPO },
 };
 
 /* ---------------------------- Free icon browser --------------------------- */
