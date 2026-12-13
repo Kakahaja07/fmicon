@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## 1.4.1 - 2026-12-10
+
+Packages republished with updated descriptions and READMEs.
+fmicon-mcp 1.0.0 published for the first time.
+
 ## 1.4.0 - 2026-11-26
 
 ### Added
