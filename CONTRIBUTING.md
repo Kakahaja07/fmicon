@@ -134,6 +134,7 @@ fmicon/
 | `npm run dev` | Starts the site at http://localhost:3000 | anything on the site |
 | `npm run build` | Builds the whole site into `dist/client` | before every pull request |
 | `npm run typecheck` | Checks the code for type errors | before every pull request |
+| `npm test` | Tests the shared rendering helpers in `packages/core/runtime/` | a package's runtime |
 | `npm run packages` | Rebuilds the npm packages in `packages/` | a package |
 | `npm run articles` | Rebuilds the icon page articles | `scripts/data/` |
 | `npm run readme` | Rebuilds the README pictures | the README showcase |
