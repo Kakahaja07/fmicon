@@ -1,0 +1,52 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { escapeAttr, iconBody, toSvg } from "../packages/core/runtime/render.js";
+
+const path = '<path d="M1 1h2" stroke="currentColor" stroke-width="1.5"/>';
+const icon = { name: "dash", variants: { linear: path, bold: path } };
+
+test("escapeAttr escapes &, quotes and angle brackets", () => {
+  assert.equal(escapeAttr(`<a b="c">&amp;`), "&lt;a b=&quot;c&quot;&gt;&amp;amp;");
+  assert.equal(escapeAttr(24), "24");
+});
+
+test("iconBody returns the linear variant unchanged by default", () => {
+  assert.equal(iconBody(icon), path);
+});
+
+test("iconBody throws on an unknown variant", () => {
+  assert.throws(() => iconBody(icon, { variant: "neon" }), /Unknown variant "neon" for icon "dash"/);
+});
+
+test("iconBody replaces currentColor with an escaped colour", () => {
+  assert.equal(iconBody(icon, { color: "#f00" }), path.replace("currentColor", "#f00"));
+  assert.equal(iconBody(icon, { color: '"><script>' }), path.replace("currentColor", "&quot;&gt;&lt;script&gt;"));
+  assert.equal(iconBody(icon, { color: "currentColor" }), path);
+});
+
+test("iconBody applies strokeWidth to line styles only", () => {
+  assert.equal(iconBody(icon, { strokeWidth: 2 }), path.replace("1.5", "2"));
+  assert.equal(iconBody(icon, { variant: "bold", strokeWidth: 2 }), path);
+});
+
+test("iconBody puts an escaped title first", () => {
+  assert.equal(iconBody(icon, { title: "Plus & minus" }), `<title>Plus &amp; minus</title>${path}`);
+});
+
+test("toSvg labels an icon with a title and hides one without", () => {
+  const titled = toSvg(icon, { title: "Dash" });
+  assert.match(titled, /^<svg [^>]*role="img"/);
+  assert.doesNotMatch(titled, /aria-hidden/);
+  assert.match(titled, /<title>Dash<\/title>/);
+
+  const plain = toSvg(icon);
+  assert.match(plain, /^<svg [^>]*aria-hidden="true"/);
+  assert.doesNotMatch(plain, /role=|<title>/);
+});
+
+test("toSvg sets the size and extra attributes, and skips empty ones", () => {
+  const svg = toSvg(icon, { size: 32, attrs: { class: "big", id: null, focusable: false } });
+  assert.match(svg, /^<svg [^>]*width="32" height="32"[^>]* class="big">/);
+  assert.doesNotMatch(svg, /id=|focusable/);
+  assert.ok(svg.endsWith(`>${path}</svg>`));
+});
