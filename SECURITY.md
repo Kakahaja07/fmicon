@@ -2,18 +2,18 @@
 
 ## Supported Versions
 
-Security fixes are provided for the latest published minor/patch release of each `fmicon` package (`fmicon`, `@fmicon/react`, `@fmicon/vue`, `@fmicon/svelte`, `@fmicon/react-native`, `@fmicon/svg`, `@fmicon/mcp`) and the `main` branch of the website.
+Security fixes are provided for the latest published release of each `fmicon` package (`fmicon`, `fmicon-react`, `fmicon-react-native`, `fmicon-vue`, `fmicon-svelte`, and `fmicon-svg`) and the `main` branch of the website.
 
 | Version | Supported |
 | --- | --- |
-| Latest release (`0.x`) | :white_check_mark: |
+| `1.x` (latest) | :white_check_mark: |
 | Older releases | :x: |
 
 ## Reporting a Vulnerability
 
-Please **do not** open a public GitHub issue for suspected security vulnerabilities (such as SVG sanitization / XSS issues, build pipeline supply-chain issues, or MCP server vulnerabilities).
+Please **do not** open a public GitHub issue for suspected security vulnerabilities (such as SVG sanitization / XSS issues, build pipeline supply-chain issues, or website/hosted MCP vulnerabilities).
 
-Instead, report vulnerabilities privately through [GitHub Private Vulnerability Reporting](https://github.com/Kakahaja07/fmicon/security/advisories/new). *(Maintainers: add a dedicated security email here if preferred.)*
+Instead, report vulnerabilities privately through [GitHub Private Vulnerability Reporting](https://github.com/Kakahaja07/fmicon/security/advisories/new).
 
 When reporting, please include:
 

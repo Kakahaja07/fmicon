@@ -34,7 +34,7 @@ This Code of Conduct applies within all community spaces, including GitHub issue
 
 ## Enforcement
 
-Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the project maintainer via [GitHub Private Vulnerability / Security Reporting](https://github.com/Kakahaja07/fmicon/security/advisories/new) or by contacting `@Kakahaja07` directly (maintainers: replace with a dedicated contact email if preferred).
+Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the project maintainer at [hello@hiprashant.com](mailto:hello@hiprashant.com).
 
 All complaints will be reviewed and investigated promptly and fairly. All community leaders are obligated to respect the privacy and security of the reporter of any incident.
 
