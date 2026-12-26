@@ -306,6 +306,10 @@ npm run dev   # open http://localhost:3000
 The **[contributing guide](CONTRIBUTING.md)** has every command, a map of where things are, and the steps for sending a pull request.
 See the [changelog](CHANGELOG.md) for a history of releases and updates.
 
+## Support fmicon
+
+fmicon is free and open source. If it helps your project, a star on GitHub is appreciated — it helps other people discover it. Sharing it, reporting problems, and suggesting icons are welcome too. Thank you.
+
 ## Licence
 
 Licence: code and packages are MIT. Icon artwork is adapted from 7000 Free UI Icons by Cristian Muñoz, licensed CC BY 4.0, shared with credit. Keep the licence notice when you redistribute the icon files. No credit is needed inside your app interface.
