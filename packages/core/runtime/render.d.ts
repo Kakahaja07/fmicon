@@ -7,7 +7,8 @@ export type IconVariant =
   | "broken"
   | "glass"
   | "glass-light"
-  | "duotone";
+  | "duotone"
+  | "color";
 
 export interface IconData {
   /** Icon slug, e.g. "arrow-circle-right". */

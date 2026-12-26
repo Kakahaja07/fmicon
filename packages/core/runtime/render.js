@@ -11,6 +11,7 @@ export const variants = [
   "glass",
   "glass-light",
   "duotone",
+  "color",
 ];
 
 // Styles drawn with strokes. Only these honour `strokeWidth`.
