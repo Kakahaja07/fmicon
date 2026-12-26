@@ -134,7 +134,8 @@ fmicon/
 | `npm run dev` | Starts the site at http://localhost:3000 | anything on the site |
 | `npm run build` | Builds the whole site into `dist/client` | before every pull request |
 | `npm run typecheck` | Checks the code for type errors | before every pull request |
-| `npm test` | Tests the shared rendering helpers in `packages/core/runtime/` | a package's runtime |
+| `npm test` | Tests the shared rendering helpers in `packages/core/runtime/` and checks the icon set | a package's runtime or an icon |
+| `npm run check-icons` | Checks that every icon in `packages/svg/icons.json` has a name, a category and a file in each style, and lists what is missing | an icon or `icons.json` |
 | `npm run packages` | Rebuilds the npm packages in `packages/` | a package |
 | `npm run articles` | Rebuilds the icon page articles | `scripts/data/` |
 | `npm run readme` | Rebuilds the README pictures | the README showcase |
