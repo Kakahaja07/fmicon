@@ -163,7 +163,11 @@ We'll look at it as soon as we can and may ask for small changes. That's normal,
 
 ## Be kind
 
-Be friendly and patient with everyone here. We're all trying to make something nice together.
+Be friendly and patient with everyone here. We're all trying to make something nice together. Please read our [Code of Conduct](CODE_OF_CONDUCT.md) before participating.
+
+## Security
+
+To report a security vulnerability privately, please follow our [Security Policy](SECURITY.md).
 
 ## Licence
 
