@@ -180,6 +180,8 @@ import { Home } from "fmicon-vue";
 <Icon icon={home} size={24} variant="bold" />
 ```
 
+A small Svelte app is in [examples/svelte](examples/svelte).
+
 </td>
 </tr>
 <tr>
