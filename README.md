@@ -48,7 +48,7 @@ fmicon is a free set of small pictures (icons) that you can put in your website,
 - **Lots of icons.** There are 1,021 icons, like a home, a bell, a heart and a wallet. 25 of them (robot, chip, git, DNA, paw and more) were drawn just for fmicon. There are also brand and coin logos (Figma, Slack, Bitcoin, Ethereum and more).
 - **9 looks for every icon.** Each icon comes in 9 styles, from thin lines to shiny glass and bright animated colour. The shape stays the same, so you can mix them.
 - **Free forever.** You can use them in personal and work projects. You don't need to pay or sign up.
-- **Easy to change.** Make any icon bigger, smaller or a different colour.
+- **Easy to change.** Make any icon bigger, smaller or a different colour. With Tailwind CSS, classes like `size-6 text-blue-600` do it ([example](examples/tailwind)).
 - **Works with your tools.** Copy an icon as a picture or as code for React, Vue, Svelte and more.
 
 Browse and copy every icon at **[fmicon.dev](https://fmicon.dev)**.
