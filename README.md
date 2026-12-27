@@ -251,7 +251,33 @@ Every icon understands the same few settings.
 | `strokeWidth` | How thick the lines are (line styles only) | `strokeWidth={1}` | `1.5` |
 | `title` | A name screen readers say out loud | `title="Home"` | None |
 
-Icon names follow the web address of the icon. For example, the icon at `fmicon.dev/icons/linear/arrow-circle-right` is called `ArrowCircleRight`.
+Icon names follow the web address of the icon. For example, the icon at `fmicon.dev/icons/linear/arrow-circle-right` is called `ArrowCircleRight`. See [Icon names](#icon-names) for the full rules.
+
+## Icon names
+
+Every icon has a **slug**: its name in lowercase words joined by hyphens, like `home`, `home-2` or `arrow-circle-right`. The slug is the same in every style, so the style is never part of the name. You pick the style with `variant`.
+
+**Find a slug.** Open the icon on [fmicon.dev/icons](https://fmicon.dev/icons): the last part of the address is the slug (`fmicon.dev/icons/linear/arrow-circle-right`). `packages/svg/icons.json` lists every slug with its category, and the MCP server's `search_icons` tool gives the slug and the React name for a word like "gear".
+
+**From a slug to an import name.** Each package turns the slug into a name with the same rules:
+
+| Slug | React, React Native, Vue | `fmicon` and Svelte |
+|---|---|---|
+| `home` | `Home` | `home` |
+| `home-2` | `Home2` | `home2` |
+| `arrow-circle-right` | `ArrowCircleRight` | `arrowCircleRight` |
+| `3d-rotate` (starts with a digit) | `Icon3dRotate` | `icon3dRotate` |
+| `export` (a JavaScript keyword) | `Export` | `exportIcon` |
+
+- Components (React, React Native, Vue) are the PascalCase of the slug. Every component is also exported with an `Icon` suffix, like `MapIcon` or `ImageIcon`, for when a name clashes with a global such as `Map` or `Image`.
+- Icon data (`fmicon`, used by `toSvg` and by Svelte's `<Icon icon={...}>`) is the camelCase of the slug. Names that are JavaScript keywords, like `export` and `import`, get an `Icon` suffix.
+- Slugs that start with a digit get an `Icon` or `icon` prefix, because a JavaScript name can't start with a digit.
+
+**From an import name back to a slug**, undo the rules: drop the `Icon` suffix, or the `Icon` prefix before a digit, then put a hyphen before each capital letter and each number, and lowercase it. `ArrowCircleRight` is `arrow-circle-right`, and `Icon3dRotate` is `3d-rotate`. This works for all but three icons (`link-2-2`, `receipt-2-2` and `ui8`), so check `icons.json` if a slug isn't found.
+
+**Files and links use the slug as it is:** `fmicon-svg/icons/<style>/<slug>.svg`, `https://cdn.fmicon.dev/svg/<style>/<slug>.svg`, and one icon per import with `fmicon-react/icons/<slug>` (also `fmicon`, `fmicon-vue` and `fmicon-react-native`).
+
+**Names that appear twice.** A few icon names exist in two categories, like `send` in Essentials and in Arrow. One keeps the plain slug and the other gets its category added, so the arrow one is `send-arrow` (`SendArrow`). Apart from the `Icon` suffix, icons have no other names.
 
 ## Questions
 
