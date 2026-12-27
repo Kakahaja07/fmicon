@@ -92,7 +92,9 @@ section { margin-top: 2rem; }
 
 .sample {
   display: grid;
+  grid-template-rows: 48px auto;
   justify-items: center;
+  align-items: center;
   gap: 8px;
   font-size: 0.875rem;
 }
