@@ -32,7 +32,7 @@ export function escapeAttr(value) {
 export function iconBody(icon, { variant = "linear", color, strokeWidth, title } = {}) {
   let body = icon.variants[variant];
   if (body === undefined) {
-    throw new Error(`[fmicons] Unknown variant "${variant}" for icon "${icon.name}"`);
+    throw new Error(`fmicon: unknown variant "${variant}" for icon "${icon.name}"`);
   }
   if (strokeWidth != null && lineVariants.has(variant)) {
     body = body.replace(/stroke-width="1\.5"/g, `stroke-width="${escapeAttr(strokeWidth)}"`);

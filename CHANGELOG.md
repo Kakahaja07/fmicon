@@ -4,6 +4,9 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Changed
+- The error that `toSvg` and `iconBody` throw for an unknown variant now starts with `fmicon:`, like `fmicon: unknown variant "neon" for icon "dash"`, so it is easy to trace in logs.
+
 ## 1.4.1 - 2026-12-10
 
 Packages republished with updated descriptions and READMEs.

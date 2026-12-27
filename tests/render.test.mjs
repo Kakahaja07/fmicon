@@ -14,8 +14,15 @@ test("iconBody returns the linear variant unchanged by default", () => {
   assert.equal(iconBody(icon), path);
 });
 
-test("iconBody throws on an unknown variant", () => {
-  assert.throws(() => iconBody(icon, { variant: "neon" }), /Unknown variant "neon" for icon "dash"/);
+test("iconBody throws on an unknown variant, with the fmicon: prefix", () => {
+  assert.throws(() => iconBody(icon, { variant: "neon" }), {
+    name: "Error",
+    message: 'fmicon: unknown variant "neon" for icon "dash"',
+  });
+});
+
+test("toSvg passes on the same error for an unknown variant", () => {
+  assert.throws(() => toSvg(icon, { variant: "neon" }), /^Error: fmicon: unknown variant "neon" for icon "dash"$/);
 });
 
 test("iconBody replaces currentColor with an escaped colour", () => {
