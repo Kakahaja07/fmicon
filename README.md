@@ -239,6 +239,56 @@ Every icon has the same shape in all 9 styles. Only the look changes.
 @media (prefers-reduced-motion: reduce) { .fmi-body, .fmi-accent, .fmi-detail { animation: none; } }
 ```
 
+## Dark mode
+
+Most styles follow your theme on their own. Linear, outline, bold, bulk, twotone, broken and duotone draw with `currentColor`, so with no `color` set an icon takes the text colour of its parent. When the text turns light in dark mode, the icons turn light too.
+
+```jsx
+import { Home } from "fmicon-react";
+
+// Tailwind: the icon follows the text colour of the button
+<button className="text-gray-900 dark:text-gray-100">
+  <Home size={24} />
+</button>
+
+// Or colour only the icon
+<Home size={24} className="text-gray-900 dark:text-gray-100" />
+```
+
+```css
+/* Plain CSS: icons take the text colour, so set it once per theme */
+.toolbar { color: #1b1b1f; }
+@media (prefers-color-scheme: dark) {
+  .toolbar { color: #f4f4f5; }
+}
+```
+
+Leave `color` unset when you want this. A fixed `color="#1265ec"` stays the same in both themes.
+
+A few styles need more care:
+
+- **Glass** is made for dark backgrounds. Use **glass-light** on light ones, and switch between them with the theme. On a web page with no framework, a `<picture>` tag does this for you:
+
+  ```html
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.fmicon.dev/svg/glass/home.svg" />
+    <img src="https://cdn.fmicon.dev/svg/glass-light/home.svg" width="40" alt="Home" />
+  </picture>
+  ```
+
+  In a component, pick the variant from your theme: `<Home variant={isDark ? "glass" : "glass-light"} />`.
+- **Color** icons keep their own bright colours, and `color` doesn't change them. They read well on both light and dark backgrounds, so check the contrast against your own background colour.
+- **Duotone** fills its shapes with a soft, see-through copy of the line colour, so it follows `currentColor` like the line styles do.
+- **React Native** has no inherited text colour, so icons are black unless you pass `color`. Read the theme with `useColorScheme()` from `react-native`:
+
+  ```jsx
+  import { useColorScheme } from "react-native";
+  import { Home } from "fmicon-react-native";
+
+  const dark = useColorScheme() === "dark";
+  <Home size={24} color={dark ? "#f4f4f5" : "#1b1b1f"} />
+  ```
+
 ## Options
 
 Every icon understands the same few settings.
