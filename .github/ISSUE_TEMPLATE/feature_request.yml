@@ -1,0 +1,46 @@
+name: Suggest a feature
+description: An idea for the website, a package or the MCP server. For a new icon, use "Ask for an icon".
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the idea! Please search the open issues first. If someone
+        already suggested it, add a 👍 to their issue instead.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: The problem or the use case, in a few sentences.
+      placeholder: "I show icons in a dark sidebar and have to set the colour on every one."
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help?
+      description: The feature you have in mind, or what it should do.
+      placeholder: "A default colour I can set once for all icons."
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which part of fmicon is it about?
+      multiple: true
+      options:
+        - The website (fmicon.dev)
+        - fmicon-react
+        - fmicon-react-native
+        - fmicon-vue
+        - fmicon-svelte
+        - fmicon (plain JavaScript)
+        - fmicon-svg
+        - The MCP server
+        - Not sure
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Anything you tried instead?
+      description: Optional. A workaround you use now, or another library that does this.
