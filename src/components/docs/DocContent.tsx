@@ -6,6 +6,7 @@ import { CommandLine } from "~/components/ui/CommandLine";
 import { FrameworkLogo } from "~/components/ui/FrameworkLogo";
 import { SvgIcon } from "~/components/ui/SvgIcon";
 import { Tabs } from "~/components/ui/Tabs";
+import { copyText } from "~/lib/announce";
 import { styleLabels, type IconStyle } from "~/lib/svg";
 import s from "./DocContent.module.css";
 import { titleCase } from "~/lib/titleCase";
@@ -25,15 +26,11 @@ function useCopy() {
   const [copied, setCopied] = useState<string | null>(null);
   const timer = useRef(0);
   useEffect(() => () => window.clearTimeout(timer.current), []);
-  const copy = async (key: string, text: string) => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopied(key);
-      window.clearTimeout(timer.current);
-      timer.current = window.setTimeout(() => setCopied(null), 1600);
-    } catch {
-      /* clipboard blocked: the text is still selectable */
-    }
+  const copy = async (key: string, text: string, what: string) => {
+    if (!(await copyText(text, what))) return;
+    setCopied(key);
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setCopied(null), 1600);
   };
   return { copied, copy };
 }
@@ -54,7 +51,7 @@ function Install({ page }: { page: DocPage }) {
   return (
     <div className={s.install}>
       {!page.installCommand && <Tabs label="Package manager" value={pm} options={managers.map(({ value, label }) => ({ value, label }))} onChange={setPm} className={s.pmTabs} />}
-      <CommandLine command={command} onCopy={() => copy("install", command)} copied={copied === "install"} />
+      <CommandLine command={command} onCopy={() => copy("install", command, "command")} copied={copied === "install"} />
     </div>
   );
 }
@@ -171,7 +168,7 @@ function Section({ section, page, first, actions }: { section: DocSection; page:
       {section.block === "props" && <PropsTable />}
       {section.block === "styles" && <StylesGrid />}
       {section.code?.map((c) => (
-        <CodeBlock key={c.title} className={s.code} filename={c.title} code={c.code} onCopy={() => copy(c.title, c.code)} copied={copied === c.title} />
+        <CodeBlock key={c.title} className={s.code} filename={c.title} code={c.code} onCopy={() => copy(c.title, c.code, "code")} copied={copied === c.title} />
       ))}
       {section.block === "performance" && <PerformanceTable />}
       {section.tip && (

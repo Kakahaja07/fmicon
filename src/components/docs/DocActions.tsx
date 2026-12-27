@@ -11,6 +11,7 @@ import {
   MagicStarIcon,
   TickCircleIcon,
 } from "~/components/icons/Icons";
+import { copyText } from "~/lib/announce";
 import { pageToMarkdown, pageToPrompt } from "~/lib/docsExport";
 import s from "./DocActions.module.css";
 
@@ -45,13 +46,10 @@ export function DocActions({ page, prev, next }: DocActionsProps) {
   }, [open]);
 
   const copy = async (what: "page" | "prompt") => {
-    try {
-      await navigator.clipboard.writeText(what === "page" ? pageToMarkdown(page) : pageToPrompt(page));
+    if (await copyText(what === "page" ? pageToMarkdown(page) : pageToPrompt(page), what)) {
       setDone(what);
       window.clearTimeout(timer.current);
       timer.current = window.setTimeout(() => setDone(null), 1800);
-    } catch {
-      /* clipboard blocked */
     }
     setOpen(false);
   };

@@ -3,6 +3,7 @@ import { useNavigate } from "@tanstack/react-router";
 import { CopyIcon, DocumentDownloadIcon, TickCircleIcon } from "~/components/icons/Icons";
 import { Button } from "~/components/ui/Button";
 import { paymentsMeta } from "~/content/payments.meta";
+import { announce } from "~/lib/announce";
 import { stylePath } from "~/lib/iconSeo";
 import { DEFAULT_SIZE, DEFAULT_WEIGHT, useToolPrefs } from "./IconBrowser";
 import { IconSidebar } from "./IconSidebar";
@@ -130,8 +131,10 @@ function PaymentCard({ slug, name, size }: { slug: string; name: string; size: P
       setCopied(true);
       window.clearTimeout(timer.current);
       timer.current = window.setTimeout(() => setCopied(false), 1600);
+      announce(`Copied ${name} SVG`);
     } catch {
       /* offline or clipboard blocked: the download still works */
+      announce(`Could not copy ${name} SVG`);
     }
   };
 

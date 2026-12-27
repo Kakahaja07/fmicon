@@ -7,6 +7,9 @@ All notable changes to this project will be documented in this file.
 ### Changed
 - The error that `toSvg` and `iconBody` throw for an unknown variant now starts with `fmicon:`, like `fmicon: unknown variant "neon" for icon "dash"`, so it is easy to trace in logs.
 
+### Fixed
+- Website: screen readers now hear whether a copy worked on every copy button, such as "Copied command" or "Copy blocked by the browser". Before, only the icon pages said so.
+
 ## 1.4.1 - 2026-12-10
 
 Packages republished with updated descriptions and READMEs.

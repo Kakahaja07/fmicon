@@ -6,6 +6,7 @@ import { Container } from "~/components/ui/Container";
 import { FrameworkLogo, GithubLogo, NpmLogo } from "~/components/ui/FrameworkLogo";
 import { AiLogo, aiTools } from "~/components/ui/AiLogo";
 import { CopyIcon, TickCircleIcon } from "~/components/icons/Icons";
+import { copyText } from "~/lib/announce";
 import { pageHead } from "~/lib/iconSeo";
 import { titleCase } from "~/lib/titleCase";
 import s from "~/components/sections/Packages.module.css";
@@ -106,14 +107,10 @@ function CopyLine({ text }: { text: string }) {
   const timer = useRef(0);
   useEffect(() => () => window.clearTimeout(timer.current), []);
   const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopied(true);
-      window.clearTimeout(timer.current);
-      timer.current = window.setTimeout(() => setCopied(false), 1600);
-    } catch {
-      /* clipboard blocked: the command is still selectable */
-    }
+    if (!(await copyText(text, text.startsWith("http") ? "server URL" : "command"))) return;
+    setCopied(true);
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setCopied(false), 1600);
   };
   return (
     <button type="button" className={s.install} onClick={copy} aria-label={`Copy: ${text}`}>
