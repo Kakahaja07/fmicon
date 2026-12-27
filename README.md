@@ -267,6 +267,9 @@ Yes. [Open an issue](https://github.com/Kakahaja07/fmicon/issues/new) and tell u
 **I found a mistake. What do I do?**
 [Open an issue](https://github.com/Kakahaja07/fmicon/issues/new) with the icon's name and style. Pull requests are welcome too.
 
+**I use Lucide. How do I switch?**
+Most icons swap with a new import and a new name, since the props are almost the same. [Moving from Lucide](docs/migrating-from-lucide.md) has the steps and the names of the icons used most.
+
 ## Contributing
 
 fmicon is open source, and anyone can help make it better. You don't need to write code to help.
