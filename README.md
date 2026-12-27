@@ -46,7 +46,7 @@ Tools: `search_icons`, `get_icon`, `match_icons`, `list_styles`, `list_categorie
 fmicon is a free set of small pictures (icons) that you can put in your website, app or design.
 
 - **Lots of icons.** There are 1,021 icons, like a home, a bell, a heart and a wallet. 25 of them (robot, chip, git, DNA, paw and more) were drawn just for fmicon. There are also brand and coin logos (Figma, Slack, Bitcoin, Ethereum and more).
-- **9 looks for every icon.** Each icon comes in 9 styles, from thin lines to shiny glass and bright animated colour. The shape stays the same, so you can mix them.
+- **9 looks for every icon.** Each icon comes in 9 styles, from thin lines to shiny glass and bright animated colour. The shape stays the same, so you can mix them. Coming from Font Awesome? [Moving from Font Awesome](docs/migrating-from-font-awesome.md) maps its styles and names.
 - **Free forever.** You can use them in personal and work projects. You don't need to pay or sign up.
 - **Easy to change.** Make any icon bigger, smaller or a different colour.
 - **Works with your tools.** Copy an icon as a picture or as code for React, Vue, Svelte and more.
