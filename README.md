@@ -249,7 +249,7 @@ Every icon understands the same few settings.
 | `variant` | Which of the 9 styles to use | `variant="bold"` | `"linear"` |
 | `color` | The icon's colour | `color="#1265ec"` | Same as your text |
 | `strokeWidth` | How thick the lines are (line styles only) | `strokeWidth={1}` | `1.5` |
-| `title` | A name screen readers say out loud | `title="Home"` | None |
+| `title` | A name screen readers say out loud ([when to use it](docs/accessibility.md)) | `title="Home"` | None |
 
 Icon names follow the web address of the icon. For example, the icon at `fmicon.dev/icons/linear/arrow-circle-right` is called `ArrowCircleRight`.
 
