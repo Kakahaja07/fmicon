@@ -316,7 +316,7 @@ Licence: code and packages are MIT. Icon artwork is adapted from 7000 Free UI Ic
 
 The code is free under the [MIT licence](LICENSE). The glass, duotone and color styles, and the icons in the AI & Dev, Science & Nature and Everyday categories, were made for this project.
 
-**Brand and payment logos.** The icons in the Brands category (Figma, Slack, YouTube, Bitcoin…) and the [payment logos](https://fmicon.dev/icons/payments) (Visa, Mastercard, PayPal…) are trademarks of their owners. The MIT licence covers the files, not the marks. Use a logo only to point to that product or to show which payment methods you accept, and follow the owner's brand rules.
+**Brand and payment logos.** The icons in the Brands category (Figma, Slack, YouTube, Bitcoin…) and the [payment logos](https://fmicon.dev/icons/payments) (Visa, Mastercard, PayPal…) are trademarks of their owners. The MIT licence covers the files, not the marks. Use a logo only to point to that product or to show which payment methods you accept, and follow the owner's brand rules. [Payment logos](docs/payment-logos.md) lists every payment logo with its slug and sizes, and shows how to use them on a checkout page.
 
 <br>
 
