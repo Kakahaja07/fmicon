@@ -72,6 +72,8 @@ import { Home, Heart } from "fmicon-react";
 <Heart size={24} variant="bold" color="#ff383c" />
 ```
 
+A small React app with Vite is in [examples/react](examples/react).
+
 **3. Link it from the web (no install).** Put this tag in your page and change the style and the name:
 
 ```html
