@@ -141,7 +141,7 @@ fmicon/
 | `npm run readme` | Rebuilds the README pictures | the README showcase |
 | `npm run social` | Rebuilds the share images in `public/og/` (needs Edge or Chrome) | the share card design |
 
-`npm test` also compares a few icons with the SVG stored in `tests/snapshots/svg-output.json`. If you changed an icon or `toSvg` on purpose, run `UPDATE_SNAPSHOTS=1 npm test` and check the new snapshot in your diff.
+`npm test` also compares a few icons with the SVG stored in `tests/snapshots/svg-output.json`. The icons come from the `fmicon` package in `devDependencies`, so the snapshot changes when you change `toSvg` or update that package. If the change is on purpose, run `UPDATE_SNAPSHOTS=1 npm test` and check the new snapshot in your diff.
 
 ### 4. Send your pull request
 

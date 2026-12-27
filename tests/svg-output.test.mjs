@@ -1,7 +1,9 @@
 import assert from "node:assert/strict";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { test } from "node:test";
-import { icons } from "../packages/core/dist/all.js";
+// The icon data as published in the fmicon package (a devDependency), as mcp.test.mjs uses it.
+// packages/core/dist is built by npm run packages and is not in the repository.
+import { icons } from "fmicon/all";
 import { iconBody, toSvg, variants } from "../packages/core/runtime/render.js";
 
 // Styles drawn in the text colour. Their only fixed colours are the black and white of masks.
@@ -138,7 +140,7 @@ test("every url(#id) and href points to an id in the same icon, and ids never cl
 });
 
 // A few icons in every style, compared with the SVG stored in tests/snapshots/svg-output.json.
-// After a change to an icon or to toSvg on purpose, rerun with UPDATE_SNAPSHOTS=1 and check the diff.
+// After a change to toSvg or an update of the fmicon devDependency on purpose, rerun with UPDATE_SNAPSHOTS=1 and check the diff.
 test("a sample of icons renders the same SVG as the stored snapshot", () => {
   const file = new URL("snapshots/svg-output.json", import.meta.url);
   const current = {};
