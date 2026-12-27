@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { CopyIcon, MessageIcon, TickCircleIcon } from "~/components/icons/Icons";
+import { copyText } from "~/lib/announce";
 import s from "./Mcp.module.css";
 
 /** An example prompt you can copy straight into your AI app. */
@@ -8,14 +9,10 @@ export function CopyPrompt({ text }: { text: string }) {
   const timer = useRef(0);
   useEffect(() => () => window.clearTimeout(timer.current), []);
   const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopied(true);
-      window.clearTimeout(timer.current);
-      timer.current = window.setTimeout(() => setCopied(false), 1600);
-    } catch {
-      /* clipboard blocked */
-    }
+    if (!(await copyText(text, "prompt"))) return;
+    setCopied(true);
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setCopied(false), 1600);
   };
   return (
     <button type="button" className={s.prompt} onClick={copy} aria-label={`Copy prompt: ${text}`}>

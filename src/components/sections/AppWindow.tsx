@@ -6,6 +6,7 @@ import { ArrowRightIcon, CopyIcon, SearchNormalIcon, TickCircleIcon } from "~/co
 import { ColorSwatches, type Swatch } from "~/components/ui/ColorSwatches";
 import { SvgIcon } from "~/components/ui/SvgIcon";
 import { loadPreview } from "~/hooks/useIconStyle";
+import { copyText } from "~/lib/announce";
 import { cx } from "~/lib/cx";
 import { componentName, fixedColorStyles, humanName, styleLabels, type FreeIcon, type IconStyle } from "~/lib/svg";
 import s from "./AppWindow.module.css";
@@ -62,8 +63,8 @@ export function AppWindow() {
   const ink = fixed || color === "currentColor" ? undefined : color;
   const name = componentName(current.name);
 
-  const copy = () => {
-    navigator.clipboard?.writeText(`<${name} size={24} />`).catch(() => {});
+  const copy = async () => {
+    if (!(await copyText(`<${name} size={24} />`, name))) return;
     setCopied(true);
     window.setTimeout(() => setCopied(false), 1400);
   };

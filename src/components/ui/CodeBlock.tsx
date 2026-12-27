@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { CopyIcon, TickCircleIcon } from "~/components/icons/Icons";
+import { copyText } from "~/lib/announce";
 import { cx } from "~/lib/cx";
 import s from "./CodeBlock.module.css";
 
@@ -89,14 +90,10 @@ export function CopyCode({ filename, code, className }: { filename: string; code
   const timer = useRef(0);
   useEffect(() => () => window.clearTimeout(timer.current), []);
   const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(code);
-      setCopied(true);
-      window.clearTimeout(timer.current);
-      timer.current = window.setTimeout(() => setCopied(false), 1600);
-    } catch {
-      /* clipboard blocked: the code is still selectable */
-    }
+    if (!(await copyText(code, "code"))) return;
+    setCopied(true);
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setCopied(false), 1600);
   };
   return <CodeBlock filename={filename} code={code} onCopy={copy} copied={copied} className={className} />;
 }

@@ -6,6 +6,7 @@ import { CommandLine } from "~/components/ui/CommandLine";
 import { Container } from "~/components/ui/Container";
 import { GithubLogo } from "~/components/ui/FrameworkLogo";
 import { Wordmark } from "~/components/ui/Wordmark";
+import { copyText } from "~/lib/announce";
 import { IconField } from "./IconField";
 import s from "./SiteFooter.module.css";
 
@@ -21,14 +22,10 @@ export function SiteFooter() {
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
   const copyInstall = async () => {
-    try {
-      await navigator.clipboard.writeText(footer.install);
-      setCopied(true);
-      window.clearTimeout(timer.current);
-      timer.current = window.setTimeout(() => setCopied(false), 1600);
-    } catch {
-      /* clipboard blocked: the command is still selectable */
-    }
+    if (!(await copyText(footer.install, "command"))) return;
+    setCopied(true);
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setCopied(false), 1600);
   };
 
   return (

@@ -3,6 +3,7 @@ import { MCP_URL, mcpClients, mcpPage, type McpClient } from "~/content/mcp";
 import { ArrowRightIcon, CopyIcon, TickCircleIcon } from "~/components/icons/Icons";
 import { AppTile } from "~/components/ui/AppTile";
 import { CopyCode } from "~/components/ui/CodeBlock";
+import { copyText } from "~/lib/announce";
 
 const LANG_LABEL: Record<string, string> = { bash: "Terminal", json: "JSON", text: "Server URL" };
 import { cx } from "~/lib/cx";
@@ -17,15 +18,11 @@ function useCopy() {
   const [copied, setCopied] = useState(false);
   const timer = useRef(0);
   useEffect(() => () => window.clearTimeout(timer.current), []);
-  const copy = async (text: string) => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopied(true);
-      window.clearTimeout(timer.current);
-      timer.current = window.setTimeout(() => setCopied(false), 1600);
-    } catch {
-      /* clipboard blocked: the code is still selectable */
-    }
+  const copy = async (text: string, what: string) => {
+    if (!(await copyText(text, what))) return;
+    setCopied(true);
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setCopied(false), 1600);
   };
   return { copied, copy };
 }
@@ -86,7 +83,7 @@ export function McpClients() {
 
       <p className={s.manual}>
         {mcpPage.manual}
-        <button type="button" className={s.manualCmd} onClick={() => manual.copy(MCP_URL)}>
+        <button type="button" className={s.manualCmd} onClick={() => manual.copy(MCP_URL, "server URL")}>
           <code>{MCP_URL}</code>
           {manual.copied ? <TickCircleIcon size={14} /> : <CopyIcon size={14} />}
         </button>

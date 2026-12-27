@@ -8,6 +8,7 @@ import { CommandLine } from "~/components/ui/CommandLine";
 import { FrameworkLogo, GithubLogo } from "~/components/ui/FrameworkLogo";
 import { Reveal } from "~/components/ui/Reveal";
 import { Tabs } from "~/components/ui/Tabs";
+import { copyText } from "~/lib/announce";
 import { paletteVar } from "~/lib/palette";
 import s from "./OpenSourcePanel.module.css";
 import { titleCase } from "~/lib/titleCase";
@@ -34,14 +35,10 @@ export function OpenSourcePanel({ titleAs: Title = "h2", titleId }: OpenSourcePa
   const tabs = openSource.install.map((i) => ({ value: i.value, label: i.label, icon: <FrameworkLogo framework={i.value} size={14} /> }));
 
   const copy = async (text: string, what: "command" | "code") => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopied(what);
-      window.clearTimeout(timer.current);
-      timer.current = window.setTimeout(() => setCopied(null), 1600);
-    } catch {
-      /* clipboard blocked: the text is still selectable */
-    }
+    if (!(await copyText(text, what))) return;
+    setCopied(what);
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setCopied(null), 1600);
   };
 
   return (

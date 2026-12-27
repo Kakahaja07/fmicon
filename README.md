@@ -211,6 +211,13 @@ document.querySelector("#icon").innerHTML = svg;
 </tr>
 </table>
 
+## Examples
+
+- [Plain HTML](examples/plain-html/index.html)
+- [Vue 3 + Vite](examples/vue/README.md)
+- [Next.js](examples/nextjs/README.md)
+- [Astro](examples/astro/README.md)
+
 ## Bundle size
 
 Every package is marked `"sideEffects": false`, and every icon is a module of its own, so a bundler keeps only the icons you import. Importing two icons does not bundle the whole set.

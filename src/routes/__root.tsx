@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { HeadContent, Scripts, createRootRoute } from "@tanstack/react-router";
 import { brand } from "~/content/site";
+import { ANNOUNCER_ID } from "~/lib/announce";
 import globalCss from "~/styles/global.css?url";
 import alloFont from "allo-font/fonts/webfonts/AlloVariableFriendly.woff2?url";
 
@@ -57,6 +58,8 @@ function RootDocument({ children }: { children: ReactNode }) {
         <HeadContent />
       </head>
       <body>
+        {/* Read out by screen readers when lib/announce.ts writes to it */}
+        <div id={ANNOUNCER_ID} role="status" className="sr-only" />
         {children}
         <Scripts />
       </body>

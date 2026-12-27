@@ -1,0 +1,8 @@
+---
+import { toSvg } from 'fmicon'
+
+// Takes an icon plus any toSvg() option: variant, size, color, strokeWidth, title, attrs.
+const { icon, ...options } = Astro.props
+---
+
+<Fragment set:html={toSvg(icon, options)} />
