@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>fmicon: vanilla JavaScript example</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main>
+      <h1>fmicon with plain JavaScript</h1>
+      <p>Icons from the <code>fmicon</code> package, turned into SVG with <code>toSvg</code> and bundled with Vite.</p>
+
+      <h2>Sizes and colours</h2>
+      <div class="row" id="sizes"></div>
+
+      <h2>Pick an icon and a style</h2>
+      <div class="controls">
+        <div class="buttons" id="icon-buttons" role="group" aria-label="Icon"></div>
+        <div class="buttons" id="style-buttons" role="group" aria-label="Style"></div>
+      </div>
+      <div class="preview" id="preview"></div>
+      <pre><code id="code"></code></pre>
+    </main>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

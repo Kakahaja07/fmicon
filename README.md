@@ -207,6 +207,8 @@ const svg = toSvg(home, { variant: "bold" });
 document.querySelector("#icon").innerHTML = svg;
 ```
 
+A small app with Vite is in [examples/vanilla](examples/vanilla).
+
 </td>
 </tr>
 </table>
