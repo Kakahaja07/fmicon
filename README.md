@@ -78,6 +78,36 @@ import { Home, Heart } from "fmicon-react";
 <img src="https://cdn.fmicon.dev/svg/linear/home.svg" width="24" alt="Home" />
 ```
 
+### Icons from a CDN in a script (no install)
+
+To recolour or resize icons from JavaScript without a build step, load the `fmicon` package from a CDN such as jsDelivr. Paste this into a blank HTML file and open it in a browser:
+
+```html
+<!doctype html>
+<html>
+  <body>
+    <span id="home"></span>
+    <span id="heart"></span>
+
+    <script type="module">
+      // Load toSvg and only the icons you use. Each file has every style of one icon.
+      import { toSvg } from "https://cdn.jsdelivr.net/npm/fmicon@1.4.1/dist/render.js";
+      import { home } from "https://cdn.jsdelivr.net/npm/fmicon@1.4.1/dist/icons/home.js";
+      import { heart } from "https://cdn.jsdelivr.net/npm/fmicon@1.4.1/dist/icons/heart.js";
+
+      document.querySelector("#home").innerHTML = toSvg(home);
+      document.querySelector("#heart").innerHTML = toSvg(heart, { size: 32, variant: "bold", color: "#ff383c" });
+    </script>
+  </body>
+</html>
+```
+
+- `toSvg` takes the same options as the packages: `size`, `variant`, `color`, `strokeWidth` and `title`. With no `color`, the icon takes the text colour of the element it sits in.
+- The icon file is named after the icon's slug: `dist/icons/arrow-circle-right.js` exports `arrowCircleRight`.
+- Import single icons like this, not `dist/index.js` or `dist/all.js`. Those load every icon, which is over a thousand files.
+- **Pin a version** (`fmicon@1.4.1`) so a new release can't change your icons, and so browsers and the CDN can cache the files for a long time. A range like `fmicon@1` follows new releases, but the CDN may take a while to serve one. Check [npm](https://www.npmjs.com/package/fmicon) for the latest version.
+- unpkg serves the same files with the same paths, like `https://unpkg.com/fmicon@1.4.1/dist/icons/home.js`.
+
 ## Packages
 
 <div align="center">
