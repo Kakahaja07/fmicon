@@ -211,6 +211,42 @@ document.querySelector("#icon").innerHTML = svg;
 </tr>
 </table>
 
+## Bundle size
+
+Every package is marked `"sideEffects": false`, and every icon is a module of its own, so a bundler keeps only the icons you import. Importing two icons does not bundle the whole set.
+
+```js
+// Do: name the icons you use. Only these end up in your bundle.
+import { Home, Heart } from "fmicon-react";
+
+// Also fine: one icon per import, for setups without tree-shaking.
+import { Home } from "fmicon-react/icons/home";
+
+// Don't: pick icons by a name that is only known at runtime.
+// The bundler can't tell which ones you need, so it keeps all of them.
+import * as Icons from "fmicon-react";
+const Icon = Icons[iconName];
+
+// Don't: import the whole set unless you need every icon, like an icon picker.
+import { icons } from "fmicon/all";
+```
+
+`import * as Icons` is fine when you only use fixed names like `Icons.Home`. Looking an icon up by a variable is what pulls in everything.
+
+**What an icon costs.** Each icon module holds that icon in every style, so the cost is about the same whichever style you use. The median icon is about 15 KB of JavaScript, or about 2 KB gzipped. The shared helper adds about 1 KB. The whole set is about 17 MB, or about 1.5 MB gzipped, so keep it out of your app unless you need it.
+
+These numbers come from fmicon 1.4.1 and fmicon-react 1.4.1, built with Vite 8 in library mode with minification on:
+
+| What you import | Minified | Gzipped |
+|---|---|---|
+| `toSvg` only | 1.2 KB | 0.7 KB |
+| `home` and `toSvg` | 10.4 KB | 2.2 KB |
+| `home`, `heart` and `toSvg` | 20.7 KB | 3.2 KB |
+| `Home` and `Heart` from `fmicon-react` (React not counted) | 21.0 KB | 3.3 KB |
+| An icon picked by a runtime name, or `fmicon/all` | about 17 MB | about 1.5 MB |
+
+The same holds for `fmicon-vue`, `fmicon-svelte` and `fmicon-react-native`, which are built the same way. Other bundlers that read `sideEffects`, such as webpack, Rollup and esbuild, should give similar results, but these numbers were measured with Vite only.
+
 ## The 9 styles
 
 Every icon has the same shape in all 9 styles. Only the look changes.
