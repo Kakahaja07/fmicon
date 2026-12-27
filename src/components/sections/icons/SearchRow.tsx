@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { SidebarLeftIcon, SortIcon } from "~/components/icons/Icons";
 import { SearchField } from "~/components/ui/SearchField";
 import { cx } from "~/lib/cx";
@@ -20,7 +20,7 @@ type SearchRowProps = {
 
 /**
  * The tool's search, inside the page: show/hide filters · search · A–Z sort.
- * "/" focuses it from anywhere on the page.
+ * "/" focuses it from anywhere on the page; Escape clears it and leaves it.
  */
 export function SearchRow({ query, onQuery, sidebarOpen, onToggleSidebar, sort, onSort, label = "Search icons", placeholder = "Search icons, e.g. wallet, arrow, chat" }: SearchRowProps) {
   const searchRef = useRef<HTMLInputElement>(null);
@@ -37,6 +37,14 @@ export function SearchRow({ query, onQuery, sidebarOpen, onToggleSidebar, sort, 
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  const onSearchKey = (e: ReactKeyboardEvent<HTMLInputElement>) => {
+    // While an input method is composing, Escape only cancels the composition
+    if (e.key !== "Escape" || e.nativeEvent.isComposing) return;
+    e.preventDefault();
+    if (query) onQuery("");
+    e.currentTarget.blur();
+  };
+
   const az = sort === "az";
   return (
     <div className={s.row}>
@@ -51,7 +59,7 @@ export function SearchRow({ query, onQuery, sidebarOpen, onToggleSidebar, sort, 
         <SidebarLeftIcon size={18} />
       </button>
       <div className={s.search}>
-        <SearchField ref={searchRef} label={label} placeholder={placeholder} value={query} onChange={onQuery} shortcut="/" />
+        <SearchField ref={searchRef} label={label} placeholder={placeholder} value={query} onChange={onQuery} onKeyDown={onSearchKey} shortcut="/" />
       </div>
       <button
         type="button"
