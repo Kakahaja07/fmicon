@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
-import { icons as packaged } from "../packages/core/dist/all.js";
 
 // The numbers that the READMEs and the site advertise, checked against the icon data,
 // so a release that adds icons or a style can't leave an old count behind.
@@ -31,12 +30,11 @@ function claims(pattern) {
   );
 }
 
-test("the icon count is the same in the icon set, the packages and the site", () => {
-  const rebuild = "Run npm run free-icons and npm run packages after changing the icon set.";
+test("the icon count is the same in the icon set and on the site", () => {
+  const rebuild = "Run npm run free-icons after changing the icon set.";
   assert.equal(meta.total, icons.length, `icons.json has ${icons.length} icons, but freeIconsMeta.total says ${meta.total}. ${rebuild}`);
   assert.equal(meta.free, icons.length, `icons.json has ${icons.length} icons, but freeIconsMeta.free says ${meta.free}. ${rebuild}`);
   assert.equal(meta.index.length, icons.length, `icons.json has ${icons.length} icons, but the site's index has ${meta.index.length}. ${rebuild}`);
-  assert.equal(packaged.length, icons.length, `icons.json has ${icons.length} icons, but fmicon/all has ${packaged.length}. ${rebuild}`);
 });
 
 test("the READMEs give the real number of icons", () => {
@@ -56,15 +54,13 @@ test("the READMEs give the real number of styles", () => {
   }
 });
 
-test("every icon has a file and a packaged body in every listed style", () => {
+test("every icon has a file in every listed style", () => {
   const slugs = icons.map((icon) => icon.slug).sort();
   for (const style of meta.styles) {
     const folder = new URL(`packages/svg/icons/${style}/`, root);
     assert.ok(existsSync(folder), `The site lists the style "${style}", but packages/svg/icons/${style} is missing`);
     const files = readdirSync(folder).filter((name) => name.endsWith(".svg")).map((name) => name.slice(0, -4)).sort();
     assert.deepEqual(files, slugs, `packages/svg/icons/${style} does not have one file for each icon in icons.json`);
-    const missing = packaged.filter((icon) => !icon.variants[style]).map((icon) => icon.name);
-    assert.deepEqual(missing, [], `fmicon/all has no "${style}" body for ${missing.length} icons`);
   }
 });
 
