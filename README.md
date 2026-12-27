@@ -211,6 +211,11 @@ document.querySelector("#icon").innerHTML = svg;
 </tr>
 </table>
 
+## Examples
+
+- [Plain HTML](examples/plain-html/index.html)
+- [Vue 3 + Vite](examples/vue/README.md)
+
 ## The 9 styles
 
 Every icon has the same shape in all 9 styles. Only the look changes.
