@@ -141,6 +141,8 @@ fmicon/
 | `npm run readme` | Rebuilds the README pictures | the README showcase |
 | `npm run social` | Rebuilds the share images in `public/og/` (needs Edge or Chrome) | the share card design |
 
+`npm test` also compares a few icons with the SVG stored in `tests/snapshots/svg-output.json`. If you changed an icon or `toSvg` on purpose, run `UPDATE_SNAPSHOTS=1 npm test` and check the new snapshot in your diff.
+
 ### 4. Send your pull request
 
 1. [Fork the repository](https://github.com/Kakahaja07/fmicon/fork) and make a new branch, like `fix-vue-docs`.
