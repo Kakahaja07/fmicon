@@ -255,6 +255,8 @@ Icon names follow the web address of the icon. For example, the icon at `fmicon.
 
 ## Questions
 
+The [FAQ](docs/faq.md) has more answers, on frameworks, server rendering, bundle size and accessibility.
+
 **Is it really free?**
 Yes. Every icon is free for personal and work projects, including apps you sell.
 
