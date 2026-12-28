@@ -261,8 +261,14 @@ A small app with Vite is in [examples/vanilla](examples/vanilla).
 
 ## Examples
 
+See [examples/README.md](examples/README.md) for a full index of every example, what it demonstrates, and how to run it.
+
 - [Plain HTML](examples/plain-html/index.html)
+- [React](examples/react/README.md)
 - [Vue 3 + Vite](examples/vue/README.md)
+- [Svelte](examples/svelte/README.md)
+- [Vanilla JavaScript](examples/vanilla/README.md)
+- [Tailwind CSS](examples/tailwind/README.md)
 - [Next.js](examples/nextjs/README.md)
 - [Astro](examples/astro/README.md)
 - [Angular](examples/angular/README.md)
