@@ -12,3 +12,12 @@
 ## Screenshot
 
 <!-- Drag a picture here if the change is visible. Delete this section if not. -->
+
+## Checklist
+
+- [ ] The change is described above
+- [ ] The checks above were run, or the reason they could not be run is noted
+- [ ] Documentation was updated if needed
+
+
+
