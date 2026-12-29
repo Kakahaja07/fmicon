@@ -185,6 +185,12 @@ To recolour or resize icons from JavaScript without a build step, load the `fmic
       <td colspan="2">Use the files from <code>fmicon-svg</code></td>
       <td><a href="docs/php-laravel.md">Guide</a></td>
     </tr>
+    <tr>
+      <td align="center"><img src="https://cdn.simpleicons.org/eleventy/9CA3AF" width="24" alt=""></td>
+      <td>Eleventy</td>
+      <td colspan="2">Add a shortcode that uses <code>fmicon</code></td>
+      <td><a href="docs/eleventy.md">Guide</a></td>
+    </tr>
   </tbody>
 </table>
 
