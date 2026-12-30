@@ -69,6 +69,22 @@ The inner markup only, with `variant`, `color`, `strokeWidth` and `title` applie
 
 The list of variant names.
 
+### `toSprite(icons, options?)`
+
+Returns a complete SVG sprite: one hidden `<svg>` with a `<symbol>` for each icon, referenced with `<use href="#fmicon-home">`. Each symbol takes the same `variant`, `color` and `strokeWidth` options as `toSvg`, and `prefix` changes the symbol id prefix (default `fmicon`). Pass icon objects, or icon names together with `{ icons }` from `fmicon/all`. An unknown icon name throws `fmicon: unknown icon "name"`.
+
+```js
+import { toSprite } from "fmicon";
+import { icons } from "fmicon/all";
+
+const sprite = toSprite(["home", "heart"], { icons, variant: "bold" });
+document.body.insertAdjacentHTML("afterbegin", sprite);
+```
+
+```html
+<svg width="24" height="24" aria-hidden="true"><use href="#fmicon-home" /></svg>
+```
+
 ## Variants
 
 `linear`, `outline`, `bold`, `bulk`, `twotone`, `broken`, `glass`, `glass-light`, `duotone`, `color`. The default is `linear`.
