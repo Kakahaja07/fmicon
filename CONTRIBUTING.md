@@ -137,11 +137,20 @@ fmicon/
 | `npm test` | Tests the shared rendering helpers in `packages/core/runtime/`, the React, Vue, Svelte and React Native components in `packages/*/runtime/` and the MCP tools in `packages/mcp/`, and checks the icon set | a package's runtime, the MCP server or an icon |
 | `npm run check-icons` | Checks that every icon in `packages/svg/icons.json` has a name, a category and a file in each style, and lists what is missing | an icon or `icons.json` |
 | `npm run packages` | Rebuilds the npm packages in `packages/` | a package |
+| `npm run size` | Checks the built package sizes against `bundle-size-budget.json` (run `npm run packages` first) | a package's runtime, an icon, or the budget file |
 | `npm run articles` | Rebuilds the icon page articles | `scripts/data/` |
 | `npm run readme` | Rebuilds the README pictures | the README showcase |
 | `npm run social` | Rebuilds the share images in `public/og/` (needs Edge or Chrome) | the share card design |
 
 `npm test` also compares a few icons with the SVG stored in `tests/snapshots/svg-output.json`. The icons come from the `fmicon` package in `devDependencies`, so the snapshot changes when you change `toSvg` or update that package. If the change is on purpose, run `UPDATE_SNAPSHOTS=1 npm test` and check the new snapshot in your diff.
+
+### Bundle size budget
+
+CI runs `npm run size` after `npm run packages`. It measures the built JavaScript for a few typical imports (`toSvg` alone, one tree-shaken icon, the whole set, and one React/Vue component) and compares raw and gzipped bytes with `bundle-size-budget.json`. The table is also written to the GitHub Actions job summary so it shows on the pull request.
+
+If a pull request grows a bundle past its budget, the check fails and names the bundle. If the growth is intended, update that bundle's `raw` and `gzip` limits in `bundle-size-budget.json` in the same pull request (set them from the new measured sizes with a little headroom, e.g. about 5%) and say why in the pull request description. Do not raise a budget just to make an accidental size increase pass.
+
+Run it locally with `npm run packages && npm run size`; the script is `scripts/check-bundle-size.mjs`.
 
 ### 4. Send your pull request
 

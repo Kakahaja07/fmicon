@@ -380,6 +380,8 @@ These numbers come from fmicon 1.4.1 and fmicon-react 1.4.1, built with Vite 8 i
 | `Home` and `Heart` from `fmicon-react` (React not counted) | 21.0 KB | 3.3 KB |
 | An icon picked by a runtime name, or `fmicon/all` | about 17 MB | about 1.5 MB |
 
+CI checks these sizes against a budget on every pull request; see [CONTRIBUTING.md](CONTRIBUTING.md#bundle-size-budget) for how the budget works and how to update it on purpose.
+
 The same holds for `fmicon-vue`, `fmicon-svelte` and `fmicon-react-native`, which are built the same way. Other bundlers that read `sideEffects`, such as webpack, Rollup and esbuild, should give similar results, but these numbers were measured with Vite only.
 
 ## The 9 styles

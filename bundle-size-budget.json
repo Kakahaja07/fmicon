@@ -1,0 +1,30 @@
+{
+  "note": "Budgets for `npm run size` (scripts/check-bundle-size.mjs), in bytes. Set from the current built sizes with about 5% headroom. Update on purpose in the PR that grows a bundle and say why in the PR description; see CONTRIBUTING.md.",
+  "budgets": [
+    {
+      "id": "fmicon:toSvg",
+      "raw": 2800,
+      "gzip": 1300
+    },
+    {
+      "id": "fmicon:home",
+      "raw": 13000,
+      "gzip": 2900
+    },
+    {
+      "id": "fmicon:all",
+      "raw": 18000000,
+      "gzip": 1500000
+    },
+    {
+      "id": "fmicon-react:home",
+      "raw": 14000,
+      "gzip": 3200
+    },
+    {
+      "id": "fmicon-vue:home",
+      "raw": 14500,
+      "gzip": 3300
+    }
+  ]
+}
