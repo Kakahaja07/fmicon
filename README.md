@@ -201,6 +201,12 @@ Using a strict Content Security Policy? [fmicon and Content Security Policy](doc
       <td colspan="2">Import the SVG files from <code>fmicon-svg</code></td>
       <td><a href="docs/figma.md">Guide</a></td>
     </tr>
+    <tr>
+      <td align="center"><img src="https://cdn.simpleicons.org/penpot/31EFB8" width="24" alt=""></td>
+      <td>Penpot</td>
+      <td colspan="2">Import the SVG files from <code>fmicon-svg</code></td>
+      <td><a href="docs/penpot.md">Guide</a></td>
+    </tr>
   </tbody>
 </table>
 
