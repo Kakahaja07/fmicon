@@ -114,6 +114,17 @@ To recolour or resize icons from JavaScript without a build step, load the `fmic
 
 Using a strict Content Security Policy? [fmicon and Content Security Policy](docs/csp.md) lists which directives each way of using icons needs.
 
+### Fetch an icon from the command line
+
+The `fmicon` package includes a small CLI that prints one icon as SVG:
+
+```sh
+npx fmicon fetch home
+npx fmicon fetch heart --variant bold --size 32 --color "#1265ec" --output heart.svg
+```
+
+Options are `--variant`, `--size`, `--color`, `--stroke-width`, `--title` and `-o`/`--output`; `--help` shows them all. An unknown icon name exits with code 1 and suggests near matches.
+
 ## Packages
 
 <div align="center">
