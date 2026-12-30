@@ -437,6 +437,7 @@ Every icon has a **slug**: its name in lowercase words joined by hyphens, like `
 ## Questions
 
 The [FAQ](docs/faq.md) has more answers, on frameworks, server rendering, bundle size and accessibility.
+[How fmicon compares with other icon libraries](docs/comparison.md) lays out licences, styles, framework support and delivery next to Lucide, Font Awesome, Heroicons and Iconify.
 
 **Is it really free?**
 Yes. Every icon is free for personal and work projects, including apps you sell.
