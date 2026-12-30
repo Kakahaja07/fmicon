@@ -250,7 +250,7 @@ export function createServer(options = {}) {
         style: styleEnum.default("linear").describe("linear (default), outline, bold, bulk, twotone, broken, glass, glass-light, duotone"),
         size: z.number().int().min(8).max(512).default(24).describe("Width and height in px"),
         color: z.string().optional().describe("Any CSS colour. Omit to inherit the text colour (currentColor). Glass styles ignore it."),
-        strokeWidth: z.number().min(0.5).max(3).optional().describe("Line styles only (linear, twotone, broken, duotone). Default 1.5"),
+        strokeWidth: z.number().min(0).max(10).optional().describe("Line styles only (linear, twotone, broken, duotone), 0 to 10. Default 1.5"),
         title: z.string().optional().describe("Accessible name. Only for icons that carry meaning on their own"),
       },
     },

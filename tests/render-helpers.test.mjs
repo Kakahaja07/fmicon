@@ -48,11 +48,11 @@ test("iconBody applies strokeWidth to every line style and to no other style", (
   }
 });
 
-test("iconBody keeps the default stroke width when strokeWidth is missing, and escapes the one given", () => {
+test("iconBody keeps the default stroke width when strokeWidth is missing, and rejects an invalid one", () => {
   assert.equal(iconBody(icon, { strokeWidth: null }), part("linear"));
   assert.equal(iconBody(icon, { strokeWidth: undefined }), part("linear"));
   assert.match(iconBody(icon, { strokeWidth: 0 }), /stroke-width="0"/);
-  assert.match(iconBody(icon, { strokeWidth: '2"' }), /stroke-width="2&quot;"/);
+  assert.throws(() => iconBody(icon, { strokeWidth: '2"' }), /^Error: fmicon: invalid strokeWidth/);
 });
 
 test("iconBody replaces every currentColor, in every style", () => {

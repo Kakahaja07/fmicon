@@ -17,6 +17,19 @@ export const variants = [
 // Styles drawn with strokes. Only these honour `strokeWidth`.
 const lineVariants = new Set(["linear", "twotone", "broken", "duotone"]);
 
+// The stroke width range that every entry point accepts: 0 to 10, fractional values allowed.
+export const MIN_STROKE_WIDTH = 0;
+export const MAX_STROKE_WIDTH = 10;
+
+/** Check a strokeWidth option and return it as a number. Throws for anything outside 0 to 10. */
+export function strokeWidthValue(value) {
+  const number = typeof value === "string" && value.trim() !== "" ? Number(value) : value;
+  if (typeof number !== "number" || !Number.isFinite(number) || number < MIN_STROKE_WIDTH || number > MAX_STROKE_WIDTH) {
+    throw new Error(`fmicon: invalid strokeWidth "${String(value)}" (expected a number from ${MIN_STROKE_WIDTH} to ${MAX_STROKE_WIDTH})`);
+  }
+  return number;
+}
+
 export function escapeAttr(value) {
   return String(value)
     .replace(/&/g, "&amp;")
@@ -34,8 +47,11 @@ export function iconBody(icon, { variant = "linear", color, strokeWidth, title }
   if (body === undefined) {
     throw new Error(`fmicon: unknown variant "${variant}" for icon "${icon.name}"`);
   }
-  if (strokeWidth != null && lineVariants.has(variant)) {
-    body = body.replace(/stroke-width="1\.5"/g, `stroke-width="${escapeAttr(strokeWidth)}"`);
+  if (strokeWidth != null) {
+    const width = strokeWidthValue(strokeWidth);
+    if (lineVariants.has(variant)) {
+      body = body.replace(/stroke-width="1\.5"/g, `stroke-width="${escapeAttr(width)}"`);
+    }
   }
   if (color && color !== "currentColor") {
     body = body.replace(/currentColor/g, escapeAttr(color));

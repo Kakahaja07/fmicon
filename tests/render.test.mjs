@@ -57,3 +57,21 @@ test("toSvg sets the size and extra attributes, and skips empty ones", () => {
   assert.doesNotMatch(svg, /id=|focusable/);
   assert.ok(svg.endsWith(`>${path}</svg>`));
 });
+
+test("strokeWidth accepts numbers and numeric strings from 0 to 10, including fractions", () => {
+  for (const [given, expected] of [[0, "0"], [1.5, "1.5"], [10, "10"], ["2", "2"], [" 1.5 ", "1.5"], ["10", "10"]]) {
+    assert.match(iconBody(icon, { strokeWidth: given }), new RegExp(`stroke-width="${expected}"`), String(given));
+    assert.match(toSvg(icon, { strokeWidth: given }), new RegExp(`stroke-width="${expected}"`), String(given));
+  }
+});
+
+test("strokeWidth refuses negative, NaN, infinite, non-numeric and absurdly large values", () => {
+  for (const bad of [-1, -0.5, NaN, Infinity, -Infinity, 10.5, 11, 1e9, "abc", "2px", "", "  ", '2"', true, false, {}, []]) {
+    assert.throws(() => iconBody(icon, { strokeWidth: bad }), /^Error: fmicon: invalid strokeWidth/, `iconBody ${String(bad)}`);
+    assert.throws(() => toSvg(icon, { strokeWidth: bad }), /^Error: fmicon: invalid strokeWidth/, `toSvg ${String(bad)}`);
+  }
+});
+
+test("strokeWidth is checked for every style, even the ones that do not draw lines", () => {
+  assert.throws(() => iconBody(icon, { variant: "bold", strokeWidth: -2 }), /^Error: fmicon: invalid strokeWidth/);
+});
