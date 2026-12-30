@@ -191,6 +191,12 @@ To recolour or resize icons from JavaScript without a build step, load the `fmic
       <td colspan="2">Add a shortcode that uses <code>fmicon</code></td>
       <td><a href="docs/eleventy.md">Guide</a></td>
     </tr>
+    <tr>
+      <td align="center"><img src="https://cdn.simpleicons.org/figma/F24E1E" width="24" alt=""></td>
+      <td>Figma</td>
+      <td colspan="2">Import the SVG files from <code>fmicon-svg</code></td>
+      <td><a href="docs/figma.md">Guide</a></td>
+    </tr>
   </tbody>
 </table>
 
