@@ -114,6 +114,7 @@ function packageJson(pkg, fields) {
     bugs: { url: `${REPO}/issues` },
     type: "module",
     sideEffects: false,
+    ...(fields.bin && { bin: fields.bin }),
     ...fields.entry,
     files: fields.files ?? ["dist"],
     ...(fields.dependencies && { dependencies: fields.dependencies }),
@@ -259,6 +260,8 @@ function buildCore() {
   copyRuntime(pkg, [
     ["core/runtime/render.js", "render.js"],
     ["core/runtime/render.d.ts", "render.d.ts"],
+    ["core/runtime/cli.js", "cli.js"],
+    ["core/runtime/cli.d.ts", "cli.d.ts"],
   ]);
 
   const indexJs = ['export { toSvg, iconBody, variants } from "./render.js";'];
@@ -286,6 +289,7 @@ function buildCore() {
   packageJson(pkg, {
     description: `${icons.length} icons as framework-free data, plus a toSvg() helper.`,
     keywords: ["svg-icons", "vanilla-js"],
+    bin: { fmicon: "./dist/cli.js" },
     entry: iconEntries({ exports: { "./all": { types: "./dist/all.d.ts", default: "./dist/all.js" } } }),
   });
 
@@ -314,6 +318,27 @@ Each icon is an object:
 \`\`\`js
 { name: "lock", category: "security", variants: { linear: "<path …/>", outline: "…", … } }
 \`\`\`
+
+## Command line
+
+After installing the package, \`fmicon fetch\` prints one icon as SVG. It works with \`npx fmicon fetch home\` too.
+
+\`\`\`sh
+fmicon fetch home
+fmicon fetch heart --variant bold --size 32 --color "#1265ec" --output heart.svg
+\`\`\`
+
+| Option | Default | Notes |
+|---|---|---|
+| \`--variant <style>\` | \`linear\` | One of the styles below |
+| \`--size <px>\` | \`24\` | Width and height |
+| \`--color <css>\` | \`currentColor\` | Colour |
+| \`--stroke-width <n>\` | \`1.5\` | Line styles only |
+| \`--title <text>\` | none | Accessible name |
+| \`-o, --output <file>\` | stdout | Write the SVG to a file |
+| \`-h, --help\` | | Show usage |
+
+An unknown icon name exits with code 1 and suggests near matches; bad usage exits with code 2.
 
 Export names are the camelCase of the slug: \`home-2\` is \`home2\`, \`arrow-circle-right\` is \`arrowCircleRight\`, slugs that start with a digit get an \`icon\` prefix (\`3d-rotate\` is \`icon3dRotate\`), and names that are reserved words get an \`Icon\` suffix (\`exportIcon\`, \`importIcon\`).
 
