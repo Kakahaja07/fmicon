@@ -114,6 +114,25 @@ To recolour or resize icons from JavaScript without a build step, load the `fmic
 
 Using a strict Content Security Policy? [fmicon and Content Security Policy](docs/csp.md) lists which directives each way of using icons needs.
 
+### Export an icon as PNG
+
+For slides, docs or anywhere SVG is not supported, export an icon to a transparent PNG at any size and colour:
+
+```sh
+npm run png -- home --size 128 --color "#1265ec" --output home.png
+npm run png -- heart --variant bold --size 64 -o heart.png
+```
+
+The script is `scripts/export-png.mjs`; you can also call it with `node scripts/export-png.mjs home --size 128`. Options are `--variant`, `--size` (default 256), `--color` (default `#111111`), `--stroke-width` and `-o`/`--output`. It needs the repository's dev dependencies because it uses `@resvg/resvg-js`, the same renderer as the CDN build.
+
+```js
+// From your own script, with the repo checked out:
+import { renderPng } from "./scripts/export-png.mjs";
+import { writeFileSync } from "node:fs";
+
+writeFileSync("home.png", renderPng("home", { size: 128, color: "#1265ec" }));
+```
+
 ## Packages
 
 <div align="center">
