@@ -107,6 +107,37 @@ const camel = (name) => {
 };
 const pageUrl = (name, style = "linear") => `${SITE}/icons/${style}/${name}`;
 
+// One missing, extra, swapped or wrong letter, e.g. "arow" for "arrow" or "homr" for "home".
+function near(a, b) {
+  if (a === b) return true;
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0;
+  let j = 0;
+  let edits = 0;
+  while (i < a.length && j < b.length) {
+    if (a[i] === b[j]) {
+      i += 1;
+      j += 1;
+      continue;
+    }
+    edits += 1;
+    if (edits > 1) return false;
+    if (a.length > b.length) i += 1;
+    else if (b.length > a.length) j += 1;
+    else if (i + 1 < a.length && a[i] === b[j + 1] && a[i + 1] === b[j]) {
+      i += 2;
+      j += 2;
+    } else {
+      i += 1;
+      j += 1;
+    }
+  }
+  if (i < a.length || j < b.length) edits += 1;
+  return edits <= 1;
+}
+
+const SYNONYM_KEYS = Object.entries(SYNONYMS).filter(([key]) => key.length >= 4 && !key.includes(" "));
+
 function score(icon, query) {
   const q = query.toLowerCase().trim();
   const words = tokens(q);
@@ -124,6 +155,16 @@ function score(icon, query) {
     if (nameWords.includes(w)) s += 40;
     else if (name.includes(w)) s += 20;
     if (label.includes(w)) s += 8;
+  }
+  // Small typos still find their icon, below exact (100), synonym (90), word (40) and prefix (20) matches.
+  for (const raw of words) {
+    if (raw.length < 4) continue;
+    const base = raw.endsWith("s") ? raw.slice(0, -1) : raw;
+    if (nameWords.some((nw) => nw.length >= 4 && nw !== raw && nw !== base && near(raw, nw))) {
+      s += 15;
+    } else if (SYNONYM_KEYS.some(([key, target]) => target === name && near(raw, key))) {
+      s += 12;
+    }
   }
   // Prefer the plain version over numbered variants ("home" before "home-3")
   if (s > 0) s -= nameWords.filter((w) => /^\d+$/.test(w)).length * 3 + name.length * 0.05;
@@ -222,7 +263,7 @@ export function createServer(options = {}) {
     {
       title: "Search icons",
       description:
-        "Search the 1,021 free fmicon icons by name, meaning or UI purpose (e.g. 'settings', 'delete', 'user profile', 'arrow right'). Returns the best matches with their component name and page link. Call get_icon next for the code.",
+        "Search the 1,021 free fmicon icons by name, meaning or UI purpose (e.g. 'settings', 'delete', 'user profile', 'arrow right'). Small typos like 'arow' still find near matches, ranked below exact matches. Returns the best matches with their component name and page link. Call get_icon next for the code.",
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
       inputSchema: {
         query: z.string().min(1).describe("What the icon is for, e.g. 'gear', 'logout', 'shopping cart'"),

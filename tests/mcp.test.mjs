@@ -60,6 +60,18 @@ test("search_icons says so when nothing matches", async () => {
   assert.deepEqual(names(text), []);
 });
 
+test("search_icons tolerates small typos, ranked below exact and prefix matches", async () => {
+  const exact = names(await read("search_icons", { query: "arrow" }));
+  const typo = names(await read("search_icons", { query: "arow" }));
+  assert.ok(typo.length > 0, "missing letter still finds icons");
+  assert.ok(typo.every((name) => name.includes("arrow")));
+  assert.equal(typo[0], exact[0]);
+  assert.ok(names(await read("search_icons", { query: "arroww" })).length > 0, "extra letter");
+  assert.ok(names(await read("search_icons", { query: "homr" }))[0].startsWith("home"), "swapped letters");
+  assert.ok(names(await read("search_icons", { query: "settigns" }))[0].startsWith("setting"), "typo of a known word");
+  assert.deepEqual(names(await read("search_icons", { query: "zzqqxx" })), [], "no near match, no results");
+});
+
 test("search_icons refuses an empty query and a limit out of range", async () => {
   for (const args of [{ query: "" }, {}, { query: "home", limit: 0 }, { query: "home", limit: 51 }]) {
     assert.equal((await call("search_icons", args)).isError, true, JSON.stringify(args));

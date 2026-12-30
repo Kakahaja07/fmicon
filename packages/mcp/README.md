@@ -41,7 +41,7 @@ Apps that only run local servers can use `npx -y mcp-remote https://mcp.fmicon.d
 
 | Tool | What it does |
 |---|---|
-| `search_icons` | Finds icons by name or meaning ("gear", "delete", "user profile") |
+| `search_icons` | Finds icons by name or meaning ("gear", "delete", "user profile"); small typos like "arow" still find near matches |
 | `get_icon` | Returns code for one icon: SVG, React, React Native, Vue, Svelte, vanilla JS or a CDN link, with style, size, colour and stroke |
 | `match_icons` | Picks an icon for each label in a menu or toolbar at once |
 | `list_styles` | The 9 styles and when to use each |
