@@ -8,6 +8,7 @@ This folder holds one small example per framework or setup. Each example lists w
 | [React](react/README.md) | React + Vite | Named imports, `size`/`color`/`variant`/`title` props, text colour, `aria-label`, swapping icons with state | `npm install && npm run dev` |
 | [Vue](vue/README.md) | Vue 3 + Vite | Icon components, `size`/`color`/`variant`/`title`, stroke widths, accessible titles | `cd examples/vue && npm install && npm run dev` |
 | [Svelte](svelte/README.md) | Svelte 5 + Vite | `Icon` component with data from `fmicon`, named imports, `size`/`color`/`variant`/`title`, Svelte state | `npm install && npm run dev` |
+| [SvelteKit](sveltekit/README.md) | SvelteKit 3 + Vite | `Icon` from `fmicon-svelte` with icon data from `fmicon`, sizes/colours/variants/titles, SSR, style picker | `cd examples/sveltekit && npm install && npm run dev` |
 | [Vanilla JS](vanilla/README.md) | Plain JavaScript + Vite | `toSvg()` helper, named imports, text colour, swapping icon/style on click | `npm install && npm run dev` |
 | [Tailwind CSS](tailwind/README.md) | React + Vite + Tailwind v4 | `size-*`/`text-*` classes, `group-hover:`, `aria-[current=page]:`, `dark:` mode | `npm install && npm run dev` |
 | [Next.js](nextjs/README.md) | Next.js App Router | Server component and client component rendering, `size`/`color`/`variant`/`title`, stroke widths | `cd examples/nextjs && npm install && npm run dev` |
@@ -15,6 +16,7 @@ This folder holds one small example per framework or setup. Each example lists w
 | [Angular](angular/README.md) | Angular | Inline SVG in an Angular component via `toSvg()`, variants/sizes/colours, stroke widths, labels | `cd examples/angular && npm install && npm run dev` |
 | [React Native](react-native/README.md) | React Native (Expo) | All styles, sizes/colours, stroke widths, screen-reader titles, switching style on press | `cd examples/react-native && npm install && npm start` |
 | [Django](django/README.md) | Django templates | Inline SVG from an `{% icon %}` template tag, plus `{% static %}` file setup, at several sizes and styles | `cd examples/django && python manage.py runserver` |
+| [HTMX](htmx/README.md) | Node.js + HTMX | Inline SVG in server-rendered HTML and in a swapped fragment, with a small `{{icon}}` helper | `cd examples/htmx && node server.mjs` |
 
 ## Prerequisites
 
