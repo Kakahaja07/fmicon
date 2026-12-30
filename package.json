@@ -10,6 +10,7 @@
     "test": "node --test tests/*.test.mjs",
     "test:types": "tsc --noEmit -p tsconfig.types.json",
     "check-icons": "node scripts/check-icons.mjs",
+    "metadata": "node scripts/build-icons-metadata.mjs",
     "icons": "node scripts/sync-icons.mjs",
     "free-icons": "node scripts/build-originals.mjs && node scripts/build-free-icons.mjs && node scripts/build-icon-variants.mjs && node scripts/build-payments.mjs",
     "articles": "node scripts/build-icon-articles.mjs",
