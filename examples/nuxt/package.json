@@ -1,0 +1,17 @@
+{
+  "name": "fmicon-example-nuxt",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "nuxt dev",
+    "build": "nuxt build",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare"
+  },
+  "dependencies": {
+    "fmicon-vue": "^1.4.1",
+    "nuxt": "^4.7.1",
+    "vue": "^3.5.48"
+  }
+}

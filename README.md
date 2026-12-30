@@ -114,6 +114,29 @@ To recolour or resize icons from JavaScript without a build step, load the `fmic
 
 Using a strict Content Security Policy? [fmicon and Content Security Policy](docs/csp.md) lists which directives each way of using icons needs.
 
+### SVG sprites (one file for many icons)
+
+If your page shows many icons, put them in one SVG sprite and reference each one with `<use>`. `toSprite` from `fmicon` builds the sprite:
+
+```js
+import { toSprite } from "fmicon";
+import { icons } from "fmicon/all";
+
+// A list of icon names, or icon objects like `home` and `heart`.
+const sprite = toSprite(["home", "heart", "search-normal"], { icons, variant: "bold" });
+document.body.insertAdjacentHTML("afterbegin", sprite);
+```
+
+```html
+<!-- Size and colour are set from the use site, so one symbol fits every size. -->
+<svg width="24" height="24" aria-hidden="true"><use href="#fmicon-home" /></svg>
+<svg width="32" height="32" color="#1265ec" aria-label="Search"><use href="#fmicon-search-normal" /></svg>
+```
+
+- Each symbol id is `fmicon-<name>`, and `prefix` changes the `fmicon-` part.
+- `toSprite` takes `variant`, `color` and `strokeWidth` too, the same as `toSvg`.
+- An unknown icon name throws `fmicon: unknown icon "name"`.
+
 ## Packages
 
 <div align="center">
@@ -190,6 +213,12 @@ Using a strict Content Security Policy? [fmicon and Content Security Policy](doc
       <td><a href="docs/php-laravel.md">Guide</a></td>
     </tr>
     <tr>
+      <td align="center"><img src="https://cdn.simpleicons.org/wordpress/21759B" width="24" alt=""></td>
+      <td>WordPress</td>
+      <td colspan="2">Use the files from <code>fmicon-svg</code></td>
+      <td><a href="docs/wordpress.md">Guide</a></td>
+    </tr>
+    <tr>
       <td align="center"><img src="https://cdn.simpleicons.org/eleventy/9CA3AF" width="24" alt=""></td>
       <td>Eleventy</td>
       <td colspan="2">Add a shortcode that uses <code>fmicon</code></td>
@@ -200,6 +229,12 @@ Using a strict Content Security Policy? [fmicon and Content Security Policy](doc
       <td>Figma</td>
       <td colspan="2">Import the SVG files from <code>fmicon-svg</code></td>
       <td><a href="docs/figma.md">Guide</a></td>
+    </tr>
+    <tr>
+      <td align="center"><img src="https://cdn.simpleicons.org/penpot/31EFB8" width="24" alt=""></td>
+      <td>Penpot</td>
+      <td colspan="2">Import the SVG files from <code>fmicon-svg</code></td>
+      <td><a href="docs/penpot.md">Guide</a></td>
     </tr>
   </tbody>
 </table>
