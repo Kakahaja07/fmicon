@@ -110,6 +110,8 @@ To recolour or resize icons from JavaScript without a build step, load the `fmic
 - **Pin a version** (`fmicon@1.4.1`) so a new release can't change your icons, and so browsers and the CDN can cache the files for a long time. A range like `fmicon@1` follows new releases, but the CDN may take a while to serve one. Check [npm](https://www.npmjs.com/package/fmicon) for the latest version.
 - unpkg serves the same files with the same paths, like `https://unpkg.com/fmicon@1.4.1/dist/icons/home.js`.
 
+Using a strict Content Security Policy? [fmicon and Content Security Policy](docs/csp.md) lists which directives each way of using icons needs.
+
 ## Packages
 
 <div align="center">
