@@ -25,6 +25,25 @@ export function escapeAttr(value) {
     .replace(/>/g, "&gt;");
 }
 
+// Attribute names may only use XML name characters. Event handlers (on*) are refused.
+const SAFE_ATTR_NAME = /^[a-zA-Z_:][a-zA-Z0-9_.:-]*$/;
+// URL attributes may not carry script URLs.
+const UNSAFE_URL = /^\s*(?:javascript|vbscript|data\s*:\s*text\/html)/i;
+
+function safeAttrName(key) {
+  if (!SAFE_ATTR_NAME.test(key) || /^on/i.test(key)) {
+    throw new Error(`fmicon: unsafe attribute name "${key}"`);
+  }
+  return key;
+}
+
+function safeAttrValue(key, value) {
+  if (/^(?:xlink:)?href$/i.test(key) && UNSAFE_URL.test(String(value))) {
+    throw new Error(`fmicon: unsafe value for attribute "${key}"`);
+  }
+  return escapeAttr(value);
+}
+
 /**
  * Inner SVG markup of one icon variant, with colour, stroke width and an
  * optional <title> applied.
@@ -60,7 +79,7 @@ export function toSvg(icon, { size = 24, variant = "linear", color, strokeWidth,
   let tag = "<svg";
   for (const [key, value] of Object.entries(all)) {
     if (value == null || value === false) continue;
-    tag += ` ${key}="${escapeAttr(value)}"`;
+    tag += ` ${safeAttrName(key)}="${safeAttrValue(key, value)}"`;
   }
   return `${tag}>${iconBody(icon, { variant, color, strokeWidth, title })}</svg>`;
 }

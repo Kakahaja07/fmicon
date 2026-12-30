@@ -406,6 +406,8 @@ Every icon understands the same few settings.
 | `strokeWidth` | How thick the lines are (line styles only) | `strokeWidth={1}` | `1.5` |
 | `title` | A name screen readers say out loud ([when to use it](docs/accessibility.md)) | `title="Home"` | None |
 
+`toSvg` escapes every attribute value (`&`, `"`, `<`, `>`), the title and the colour, so they cannot inject markup. Extra `attrs` must have plain XML attribute names; event handler names such as `onload` or `onclick` are refused with an error. A `href` or `xlink:href` value that starts with `javascript:`, `vbscript:` or `data:text/html` is refused the same way.
+
 Icon names follow the web address of the icon. For example, the icon at `fmicon.dev/icons/linear/arrow-circle-right` is called `ArrowCircleRight`. See [Icon names](#icon-names) for the full rules.
 
 ## Icon names

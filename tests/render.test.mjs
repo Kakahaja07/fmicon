@@ -51,6 +51,31 @@ test("toSvg labels an icon with a title and hides one without", () => {
   assert.doesNotMatch(plain, /role=|<title>/);
 });
 
+test("toSvg refuses event handler attributes and unsafe attribute names", () => {
+  for (const key of ["onload", "onClick", "ONERROR", 'x=" onload="alert(1)', "bad name", "a>b", ""]) {
+    assert.throws(() => toSvg(icon, { attrs: { [key]: "alert(1)" } }), /^Error: fmicon: unsafe attribute name/, key);
+  }
+  const quoted = toSvg(icon, { attrs: { "data-x": 'a" onload="alert(1)' } });
+  assert.doesNotMatch(quoted, / onload="/);
+  assert.match(quoted, /data-x="a&quot; onload=&quot;alert\(1\)"/);
+});
+
+test("toSvg refuses script URLs in href and xlink:href, and keeps safe links", () => {
+  for (const key of ["href", "xlink:href"]) {
+    for (const value of ["javascript:alert(1)", " JavaScript:alert(1)", "vbscript:msgbox(1)", "data:text/html,<script>alert(1)</script>"]) {
+      assert.throws(() => toSvg(icon, { attrs: { [key]: value } }), /^Error: fmicon: unsafe value for attribute/, `${key}=${value}`);
+    }
+  }
+  assert.match(toSvg(icon, { attrs: { href: "https://fmicon.dev/docs" } }), / href="https:\/\/fmicon\.dev\/docs"/);
+});
+
+test("toSvg escapes the title and the colour, so neither can inject markup", () => {
+  const svg = toSvg(icon, { title: 'x"><script>alert(1)</script>', color: '"><img src=x onerror=alert(1)>' });
+  assert.doesNotMatch(svg, /<script>|<img/);
+  assert.match(svg, /<title>x&quot;&gt;&lt;script&gt;/);
+  assert.match(svg, /stroke="&quot;&gt;&lt;img/);
+});
+
 test("toSvg sets the size and extra attributes, and skips empty ones", () => {
   const svg = toSvg(icon, { size: 32, attrs: { class: "big", id: null, focusable: false } });
   assert.match(svg, /^<svg [^>]*width="32" height="32"[^>]* class="big">/);
