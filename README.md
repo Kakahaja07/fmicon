@@ -408,6 +408,8 @@ Every icon understands the same few settings.
 
 Icon names follow the web address of the icon. For example, the icon at `fmicon.dev/icons/linear/arrow-circle-right` is called `ArrowCircleRight`. See [Icon names](#icon-names) for the full rules.
 
+Something not working? [Troubleshooting](docs/troubleshooting.md) lists common problems, their causes and fixes.
+
 ## Icon names
 
 Every icon has a **slug**: its name in lowercase words joined by hyphens, like `home`, `home-2` or `arrow-circle-right`. The slug is the same in every style, so the style is never part of the name. You pick the style with `variant`.
