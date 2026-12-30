@@ -14,6 +14,7 @@ This folder holds one small example per framework or setup. Each example lists w
 | [Astro](astro/README.md) | Astro | Inline SVG at build time with `toSvg()`, `size`/`color`/`variant`/`title`, stroke widths, titles | `cd examples/astro && npm install && npm run dev` |
 | [Angular](angular/README.md) | Angular | Inline SVG in an Angular component via `toSvg()`, variants/sizes/colours, stroke widths, labels | `cd examples/angular && npm install && npm run dev` |
 | [React Native](react-native/README.md) | React Native (Expo) | All styles, sizes/colours, stroke widths, screen-reader titles, switching style on press | `cd examples/react-native && npm install && npm start` |
+| [HTMX](htmx/README.md) | Node.js + HTMX | Inline SVG in server-rendered HTML and in a swapped fragment, with a small `{{icon}}` helper | `cd examples/htmx && node server.mjs` |
 
 ## Prerequisites
 
