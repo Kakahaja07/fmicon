@@ -1,0 +1,52 @@
+{% load fmicon %}{% load static %}<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ title }}</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        margin: 2rem auto;
+        max-width: 42rem;
+        line-height: 1.5;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+      .brand {
+        color: #1265ec;
+      }
+      .warning {
+        color: #c2410c;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>{{ title }}</h1>
+      <p>
+        Icons are inline SVG from a template tag, so they take the text colour.
+        The page also serves one icon as a static file.
+      </p>
+
+      <h2>Inline SVG with {% templatetag openblock %} icon {% templatetag closeblock %}</h2>
+      <div class="row">
+        {% icon "linear/home" 24 "Home" %}
+        {% icon "linear/heart" 32 "Heart" %}
+        {% icon "bold/heart" 40 "Bold heart" %}
+        <span class="brand">{% icon "glass/heart" 48 "Glass heart" %}</span>
+        <span class="warning">{% icon "linear/check" 20 "Check" %}</span>
+      </div>
+
+      <h2>Static file</h2>
+      <div class="row">
+        <img src="{% static 'icons/linear/home.svg' %}" width="24" height="24" alt="Home" />
+        <img src="{% static 'icons/bold/heart.svg' %}" width="32" height="32" alt="Heart" />
+      </div>
+    </main>
+  </body>
+</html>
