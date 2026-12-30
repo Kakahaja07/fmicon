@@ -265,6 +265,8 @@ A small app with Vite is in [examples/vanilla](examples/vanilla).
 </tr>
 </table>
 
+Rendering on a server? [Server-side rendering](docs/ssr.md) covers which packages are safe on the server and how to avoid hydration mismatches.
+
 ## Examples
 
 See [examples/README.md](examples/README.md) for a full index of every example, what it demonstrates, and how to run it.
