@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>fmicon with HTMX</title>
+    <script src="https://unpkg.com/htmx.org@2.0.4"></script>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        margin: 2rem auto;
+        max-width: 42rem;
+        line-height: 1.5;
+      }
+      section {
+        border: 1px solid #d9d9d9;
+        border-radius: 8px;
+        padding: 1rem 1.25rem;
+        margin-block: 1rem;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+      .row svg {
+        color: inherit;
+      }
+      .brand {
+        color: #1265ec;
+      }
+      button {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem 0.9rem;
+        border: 1px solid #c9c9c9;
+        border-radius: 6px;
+        background: #fff;
+        cursor: pointer;
+        font: inherit;
+      }
+      button svg {
+        color: #1265ec;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>fmicon with HTMX</h1>
+      <p>
+        Icons are inline SVG written by the server, so they follow the text
+        colour. The button asks the server for an HTML fragment and HTMX swaps
+        it in.
+      </p>
+
+      <section>
+        <h2>Server-rendered HTML</h2>
+        <div class="row">
+          {{icon "linear/home" 24 "Home"}}
+          {{icon "linear/heart" 32 "Heart"}}
+          {{icon "bold/heart" 40 "Bold heart"}}
+          <span class="brand">{{icon "glass/heart" 48 "Glass heart"}}</span>
+        </div>
+      </section>
+
+      <section>
+        <h2>HTMX swap</h2>
+        <button type="button" hx-get="/fragment" hx-target="#swap" hx-swap="innerHTML">
+          {{icon "linear/check" 20 "Load fragment"}}
+          Load a fragment
+        </button>
+        <div id="swap" class="row" aria-live="polite"></div>
+      </section>
+    </main>
+  </body>
+</html>
