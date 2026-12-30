@@ -1,0 +1,22 @@
+{
+  "name": "fmicon-example-qwik",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --mode ssr",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@builder.io/qwik": "^1.20.5",
+    "@builder.io/qwik-city": "^1.20.5",
+    "fmicon": "^1.4.1"
+  },
+  "devDependencies": {
+    "vite": "^7.3.8"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
