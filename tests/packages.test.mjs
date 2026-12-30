@@ -143,3 +143,25 @@ test("fmicon-react-native: a title becomes the accessibility label", () => {
   assert.equal(props.accessibilityRole, "image");
   assert.equal(props.accessibilityLabel, "Home");
 });
+
+test("fmicon-react-native: explicit accessibility props override title defaults on SvgXml", () => {
+  const { props } = NativeHome.render({
+    title: "Home",
+    accessibilityLabel: "Go home",
+    accessibilityRole: "button",
+    testID: "home-icon",
+  }, null);
+  assert.equal(props.accessibilityLabel, "Go home");
+  assert.equal(props.accessibilityRole, "button");
+  assert.equal(props.testID, "home-icon");
+});
+
+test("fmicon-react-native: a decorative icon can opt out of accessibility", () => {
+  const { props } = NativeHome.render({
+    title: "Home",
+    accessible: false,
+    importantForAccessibility: "no-hide-descendants",
+  }, null);
+  assert.equal(props.accessible, false);
+  assert.equal(props.importantForAccessibility, "no-hide-descendants");
+});

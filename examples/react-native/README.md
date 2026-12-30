@@ -34,4 +34,20 @@ import { Home } from 'fmicon-react-native/icons/home'
 
 `import { Home } from 'fmicon-react-native'` works too, but Metro, the bundler in Expo and React Native, then puts every icon in your app. In a test with one icon, the JavaScript bundle was 19 MB that way and 1 MB with the import above.
 
+## Screen readers
+
+Give a standalone icon a label when it conveys information on its own:
+
+```jsx
+<Home accessible accessibilityRole="image" accessibilityLabel="Home" testID="home-icon" />
+```
+
+If a button already says “Home”, keep its icon decorative so the label is read once:
+
+```jsx
+<Home accessible={false} importantForAccessibility="no-hide-descendants" />
+```
+
+These props go to the root `SvgXml`. Explicit props override the defaults set by `title`.
+
 [React Native documentation](https://fmicon.dev/docs/react-native) · [Browse icons](https://fmicon.dev/icons)
