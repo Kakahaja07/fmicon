@@ -11,6 +11,7 @@ This folder holds one small example per framework or setup. Each example lists w
 | [Vanilla JS](vanilla/README.md) | Plain JavaScript + Vite | `toSvg()` helper, named imports, text colour, swapping icon/style on click | `npm install && npm run dev` |
 | [Tailwind CSS](tailwind/README.md) | React + Vite + Tailwind v4 | `size-*`/`text-*` classes, `group-hover:`, `aria-[current=page]:`, `dark:` mode | `npm install && npm run dev` |
 | [Next.js](nextjs/README.md) | Next.js App Router | Server component and client component rendering, `size`/`color`/`variant`/`title`, stroke widths | `cd examples/nextjs && npm install && npm run dev` |
+| [Remix](remix/README.md) | Remix 2 + Vite | Icons from `fmicon-react` in a route, server rendering, sizes/colours/variants/titles, style picker | `cd examples/remix && npm install && npm run dev` |
 | [Astro](astro/README.md) | Astro | Inline SVG at build time with `toSvg()`, `size`/`color`/`variant`/`title`, stroke widths, titles | `cd examples/astro && npm install && npm run dev` |
 | [Angular](angular/README.md) | Angular | Inline SVG in an Angular component via `toSvg()`, variants/sizes/colours, stroke widths, labels | `cd examples/angular && npm install && npm run dev` |
 | [React Native](react-native/README.md) | React Native (Expo) | All styles, sizes/colours, stroke widths, screen-reader titles, switching style on press | `cd examples/react-native && npm install && npm start` |
