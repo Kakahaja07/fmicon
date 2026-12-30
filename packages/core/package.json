@@ -39,6 +39,10 @@
       "types": "./dist/all.d.ts",
       "default": "./dist/all.js"
     },
+    "./element": {
+      "types": "./dist/element.d.ts",
+      "default": "./dist/element.js"
+    },
     "./icons/*": {
       "types": "./dist/icons/*.d.ts",
       "default": "./dist/icons/*.js"

@@ -156,6 +156,22 @@ document.body.insertAdjacentHTML("afterbegin", sprite);
 - `toSprite` takes `variant`, `color` and `strokeWidth` too, the same as `toSvg`.
 - An unknown icon name throws `fmicon: unknown icon "name"`.
 
+### The `<fm-icon>` web component (no build step)
+
+Load the element from a CDN and use `<fm-icon>` in plain HTML or any framework:
+
+```html
+<script type="module" src="https://cdn.jsdelivr.net/npm/fmicon@1.4.1/dist/element.js"></script>
+
+<fm-icon name="home"></fm-icon>
+<fm-icon name="heart" size="32" color="#ff383c" label="Favourite"></fm-icon>
+```
+
+- Attributes: `name`, `variant`, `size`, `color`, `stroke-width` and `label`. Changes update the icon.
+- Decorative by default (`aria-hidden="true"`). Add `label` to give the icon an accessible name.
+- The element loads the SVG from `https://cdn.fmicon.dev/svg/<variant>/<name>.svg`. An unknown icon renders nothing and sets `data-state="missing"`.
+- Importing `packages/core/runtime/element.js` in Node or SSR does not crash.
+
 ## Packages
 
 <div align="center">

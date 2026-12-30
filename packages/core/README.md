@@ -46,6 +46,17 @@ Need every icon, for a picker or search? Import the full list from a separate en
 import { icons } from "fmicon/all";
 ```
 
+## Web component
+
+Import `fmicon/element` once, or load it from a CDN (`https://cdn.jsdelivr.net/npm/fmicon@1.4.1/dist/element.js`), then use `<fm-icon>`:
+
+```html
+<fm-icon name="home"></fm-icon>
+<fm-icon name="heart" size="32" color="#ff383c" label="Favourite"></fm-icon>
+```
+
+Attributes are `name`, `variant`, `size`, `color`, `stroke-width` and `label`. The icon is decorative by default (`aria-hidden="true"`); `label` adds a `<title>` and `role="img"`. An unknown icon name renders nothing and sets `data-state="missing"`. Importing it in Node or SSR does not throw.
+
 ## API
 
 ### `toSvg(icon, options?)`

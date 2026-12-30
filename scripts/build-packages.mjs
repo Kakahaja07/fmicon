@@ -261,6 +261,8 @@ function buildCore() {
     ["core/runtime/render.d.ts", "render.d.ts"],
     ["core/runtime/sprite.js", "sprite.js"],
     ["core/runtime/sprite.d.ts", "sprite.d.ts"],
+    ["core/runtime/element.js", "element.js"],
+    ["core/runtime/element.d.ts", "element.d.ts"],
   ]);
 
   const indexJs = [
@@ -293,7 +295,12 @@ function buildCore() {
   packageJson(pkg, {
     description: `${icons.length} icons as framework-free data, plus a toSvg() helper.`,
     keywords: ["svg-icons", "vanilla-js"],
-    entry: iconEntries({ exports: { "./all": { types: "./dist/all.d.ts", default: "./dist/all.js" } } }),
+    entry: iconEntries({
+      exports: {
+        "./all": { types: "./dist/all.d.ts", default: "./dist/all.js" },
+        "./element": { types: "./dist/element.d.ts", default: "./dist/element.js" },
+      },
+    }),
   });
 
   write(
