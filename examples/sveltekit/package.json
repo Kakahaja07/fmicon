@@ -1,0 +1,22 @@
+{
+  "name": "fmicon-example-sveltekit",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "fmicon": "^1.4.1",
+    "fmicon-svelte": "^1.4.1"
+  },
+  "devDependencies": {
+    "@sveltejs/adapter-auto": "^10.0.0",
+    "@sveltejs/kit": "^3.7.0",
+    "@sveltejs/vite-plugin-svelte": "^7.4.0",
+    "svelte": "^5.63.1",
+    "vite": "^8.4.6"
+  }
+}
