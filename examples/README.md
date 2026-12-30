@@ -6,6 +6,7 @@ This folder holds one small example per framework or setup. Each example lists w
 | --- | --- | --- | --- |
 | [Plain HTML](plain-html/index.html) | None | Zero-build SVG icons from the CDN, sized with `width`/`height`, coloured with CSS filters | Open `index.html` in a browser, or `npx serve .` |
 | [React](react/README.md) | React + Vite | Named imports, `size`/`color`/`variant`/`title` props, text colour, `aria-label`, swapping icons with state | `npm install && npm run dev` |
+| [React + TypeScript](react-typescript/README.md) | React + TypeScript + Vite | Typed icon map (`FMIcon`), `IconVariant` style list, strict `tsconfig.json`, `npm run typecheck` | `cd examples/react-typescript && npm install && npm run dev` |
 | [Vue](vue/README.md) | Vue 3 + Vite | Icon components, `size`/`color`/`variant`/`title`, stroke widths, accessible titles | `cd examples/vue && npm install && npm run dev` |
 | [Svelte](svelte/README.md) | Svelte 5 + Vite | `Icon` component with data from `fmicon`, named imports, `size`/`color`/`variant`/`title`, Svelte state | `npm install && npm run dev` |
 | [Vanilla JS](vanilla/README.md) | Plain JavaScript + Vite | `toSvg()` helper, named imports, text colour, swapping icon/style on click | `npm install && npm run dev` |
