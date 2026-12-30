@@ -89,7 +89,7 @@ The website at [fmicon.dev](https://fmicon.dev) and all the npm packages live in
 
 ### 1. Get it running
 
-You need [Node.js](https://nodejs.org) 22 or newer.
+You need [Node.js](https://nodejs.org) 22 or newer. CI runs the checks on Node.js 22.
 
 ```sh
 git clone https://github.com/Kakahaja07/fmicon.git
