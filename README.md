@@ -80,6 +80,8 @@ A small React app with Vite is in [examples/react](examples/react).
 <img src="https://cdn.fmicon.dev/svg/linear/home.svg" width="24" alt="Home" />
 ```
 
+Sending an email? Email clients strip inline SVG, so use the PNG form and the snippet in [fmicon in HTML email](docs/email.md).
+
 ### Icons from a CDN in a script (no install)
 
 To recolour or resize icons from JavaScript without a build step, load the `fmicon` package from a CDN such as jsDelivr. Paste this into a blank HTML file and open it in a browser:
