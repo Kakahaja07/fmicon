@@ -263,8 +263,14 @@ function buildCore() {
   }
   write(join(dist, "index.js"), `${indexJs.join("\n")}\n`);
   write(join(dist, "index.d.ts"), `${indexDts.join("\n")}\n`);
-  write(join(dist, "all.js"), `${allImports.join("\n")}\n\nexport const icons = [\n${icons.map((i) => `  ${i.data},`).join("\n")}\n];\n`);
-  write(join(dist, "all.d.ts"), `import type { IconData } from "./render.js";\nexport declare const icons: IconData[];\n`);
+  write(
+    join(dist, "all.js"),
+    `${allImports.join("\n")}\n\nexport const icons = [\n${icons.map((i) => `  ${i.data},`).join("\n")}\n];\n\n/** Icon names, optionally only those in one category (e.g. "security"). */\nexport function getIconNames(category) {\n  return icons.filter((icon) => category === undefined || icon.category === category).map((icon) => icon.name);\n}\n`,
+  );
+  write(
+    join(dist, "all.d.ts"),
+    `import type { IconData } from "./render.js";\nexport declare const icons: IconData[];\n/** Icon names, optionally only those in one category (e.g. "security"). An unknown category returns an empty array. */\nexport declare function getIconNames(category?: string): string[];\n`,
+  );
 
   packageJson(pkg, {
     description: `${icons.length} icons as framework-free data, plus a toSvg() helper.`,
@@ -308,7 +314,10 @@ Export names are the camelCase of the slug: \`home-2\` is \`home2\`, \`arrow-cir
 Need every icon, for a picker or search? Import the full list from a separate entry so the main one stays tree-shakeable:
 
 \`\`\`js
-import { icons } from "fmicon/all";
+import { icons, getIconNames } from "fmicon/all";
+
+getIconNames(); // every icon name
+getIconNames("security"); // only the names in the security category
 \`\`\`
 
 ## API
@@ -329,6 +338,10 @@ Returns a complete \`<svg>\` string.
 ### \`iconBody(icon, options?)\`
 
 The inner markup only, with \`variant\`, \`color\`, \`strokeWidth\` and \`title\` applied. Useful when you build the \`<svg>\` element yourself.
+
+### \`getIconNames(category?)\`
+
+From \`fmicon/all\`: every icon name, or only the names in one category when \`category\` is given (for example \`"security"\`). An unknown category returns an empty array.
 
 ### \`variants\`
 

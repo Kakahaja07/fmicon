@@ -136,6 +136,14 @@ for (const { dir, base, manifest } of packages) {
             assert.ok(icon.name && icon.category && icon.variants, "an icon in fmicon/all is incomplete");
             for (const style of STYLES) assert.ok(icon.variants[style], `${icon.name} has no ${style} variant`);
           }
+          assert.equal(typeof mod.getIconNames, "function", "fmicon/all must export getIconNames");
+          assert.deepEqual(mod.getIconNames(), index.map((icon) => icon.name));
+          assert.deepEqual(
+            mod.getIconNames("security"),
+            index.filter((icon) => icon.category === "security").map((icon) => icon.name),
+          );
+          assert.ok(mod.getIconNames("security").includes("lock"));
+          assert.deepEqual(mod.getIconNames("no-such-category"), []);
           return;
         }
         switch (manifest.name) {
