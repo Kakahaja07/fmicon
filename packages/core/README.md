@@ -43,7 +43,10 @@ Export names are the camelCase of the slug: `home-2` is `home2`, `arrow-circle-r
 Need every icon, for a picker or search? Import the full list from a separate entry so the main one stays tree-shakeable:
 
 ```js
-import { icons } from "fmicon/all";
+import { icons, getIconNames } from "fmicon/all";
+
+getIconNames(); // every icon name
+getIconNames("security"); // only the names in the security category
 ```
 
 ## Web component
@@ -75,6 +78,10 @@ Returns a complete `<svg>` string.
 ### `iconBody(icon, options?)`
 
 The inner markup only, with `variant`, `color`, `strokeWidth` and `title` applied. Useful when you build the `<svg>` element yourself.
+
+### `getIconNames(category?)`
+
+From `fmicon/all`: every icon name, or only the names in one category when `category` is given (for example `"security"`). An unknown category returns an empty array.
 
 ### `variants`
 
