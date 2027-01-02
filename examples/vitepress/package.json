@@ -1,0 +1,17 @@
+{
+  "dependencies": {
+    "fmicon-vue": "^1.4.1",
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "vitepress": "^1.6.0"
+  },
+  "name": "fmicon-example-vitepress",
+  "private": true,
+  "scripts": {
+    "build": "vitepress build docs",
+    "dev": "vitepress dev docs",
+    "preview": "vitepress preview docs"
+  },
+  "type": "module"
+}
