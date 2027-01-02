@@ -4,6 +4,8 @@
 
 ### Free icons inside your AI assistant
 
+<a href="https://www.npmjs.com/package/fmicon-mcp"><img src="https://img.shields.io/npm/v/fmicon-mcp?style=flat-square&color=1e8cff&label=npm" alt="npm version"></a>
+<a href="https://www.npmjs.com/package/fmicon-mcp"><img src="https://img.shields.io/npm/dm/fmicon-mcp?style=flat-square&color=2b2b2f" alt="downloads"></a>
 <a href="https://github.com/Kakahaja07/fmicon/blob/main/LICENSE"><img src="https://img.shields.io/badge/licence-MIT-22c55e?style=flat-square" alt="MIT licence"></a>
 
 **[Setup guide](https://fmicon.dev/mcp)** · **[Browse icons](https://fmicon.dev/icons)** · **[GitHub](https://github.com/Kakahaja07/fmicon)**
