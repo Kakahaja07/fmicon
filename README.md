@@ -255,6 +255,12 @@ Use `<fm-icon>` in plain HTML or any framework. The element ships in the next re
       <td><a href="docs/wordpress.md">Guide</a></td>
     </tr>
     <tr>
+      <td align="center"><img src="https://cdn.simpleicons.org/shopify/7AB55C" width="24" alt=""></td>
+      <td>Shopify</td>
+      <td colspan="2">Use the files from <code>fmicon-svg</code> as Liquid snippets</td>
+        <td><a href="docs/shopify.md">Guide</a></td>
+    </tr>
+    <tr>
       <td align="center"><img src="https://cdn.simpleicons.org/eleventy/9CA3AF" width="24" alt=""></td>
       <td>Eleventy</td>
       <td colspan="2">Add a shortcode that uses <code>fmicon</code></td>
