@@ -14,6 +14,7 @@
 <p>
   <a href="https://fmicon.dev"><img src="https://img.shields.io/badge/Website-fmicon.dev-1265ec?style=flat-square&logo=googlechrome&logoColor=white" alt="Website"></a>
   <a href="https://www.npmjs.com/package/fmicon-react"><img src="https://img.shields.io/npm/v/fmicon-react?style=flat-square&color=cb3837&logo=npm&label=npm" alt="npm version"></a>
+  <a href="https://www.npmjs.com/package/fmicon-react"><img src="https://img.shields.io/npm/dm/fmicon-react?style=flat-square&color=2b2b2f" alt="downloads"></a>
   <a href="https://fmicon.dev/docs"><img src="https://img.shields.io/badge/Docs-read-2b2b2f?style=flat-square&logo=readthedocs&logoColor=white" alt="Docs"></a>
   <a href="https://fmicon.dev/icons"><img src="https://img.shields.io/badge/icons-1021-9b3dff?style=flat-square" alt="1,021 icons"></a>
   <a href="https://fmicon.dev/icons"><img src="https://img.shields.io/badge/styles-9-ff3d8b?style=flat-square" alt="9 styles"></a>
