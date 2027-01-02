@@ -1,0 +1,16 @@
+{
+  "name": "fmicon-example-gatsby",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "develop": "gatsby develop",
+    "build": "gatsby build",
+    "serve": "gatsby serve"
+  },
+  "dependencies": {
+    "fmicon-react": "^1.4.1",
+    "gatsby": "^5.16.0",
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0"
+  }
+}
