@@ -59,5 +59,6 @@ Icon data names are the camelCase of the slug (`arrow-circle-right` is `arrowCir
 ## Links
 
 - Browse all 1021 icons: https://fmicon.dev/icons
+- Accessible icons guide (decorative vs informative icons, icon-only buttons): https://github.com/Kakahaja07/fmicon/blob/main/docs/accessibility.md
 - Source and issues: https://github.com/Kakahaja07/fmicon
 - Licence: MIT for the code. The icon artwork comes with an attribution notice, see [LICENSE](https://github.com/Kakahaja07/fmicon/blob/main/LICENSE).
