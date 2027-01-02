@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>fmicon — Web Component Example</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 640px;
+      margin: 40px auto;
+      padding: 0 16px;
+      color: #111827;
+      line-height: 1.5;
+    }
+
+    h1 { font-size: 1.5rem; margin-bottom: 0.25rem; }
+    h2 { font-size: 1.1rem; margin-top: 2rem; }
+    p  { color: #4b5563; }
+    code { background: #f3f4f6; padding: 0.1em 0.3em; border-radius: 4px; }
+
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-top: 12px;
+    }
+  </style>
+  <!-- Register the <fm-icon> element. No build step: the element loads
+       each icon's SVG from the fmicon CDN. This example loads the element
+       from this repository; in your own project, load it from the package
+       (see the README in this folder). -->
+  <script type="module" src="../../packages/core/runtime/element.js"></script>
+</head>
+<body>
+  <h1>fmicon — Web Component Example</h1>
+  <p>
+    The <code>&lt;fm-icon&gt;</code> custom element in plain HTML — no framework
+    and no build step. Add the script above, then use the element anywhere.
+  </p>
+
+  <!-- 1. Basic icons: just a name -->
+  <h2>1. Basic icons (<code>name</code>)</h2>
+  <div class="row">
+    <fm-icon name="home"></fm-icon>
+    <fm-icon name="search-normal"></fm-icon>
+    <fm-icon name="setting-2"></fm-icon>
+    <fm-icon name="notification"></fm-icon>
+  </div>
+
+  <!-- 2. Styles: the variant attribute picks the icon style -->
+  <h2>2. Styles (<code>variant</code>)</h2>
+  <div class="row">
+    <fm-icon name="heart" variant="linear" size="32"></fm-icon>
+    <fm-icon name="heart" variant="outline" size="32"></fm-icon>
+    <fm-icon name="heart" variant="bold" size="32"></fm-icon>
+    <fm-icon name="heart" variant="bulk" size="32"></fm-icon>
+  </div>
+  <p>Linear, outline, bold and bulk. There are 9 styles in total.</p>
+
+  <!-- 3. Sizes -->
+  <h2>3. Sizes (<code>size</code>)</h2>
+  <div class="row">
+    <fm-icon name="star" size="16"></fm-icon>
+    <fm-icon name="star" size="24"></fm-icon>
+    <fm-icon name="star" size="32"></fm-icon>
+    <fm-icon name="star" size="48"></fm-icon>
+  </div>
+
+  <!-- 4. Colours -->
+  <h2>4. Colours (<code>color</code>)</h2>
+  <div class="row">
+    <fm-icon name="home" size="28" color="#1265ec"></fm-icon>
+    <fm-icon name="home" size="28" color="#16a34a"></fm-icon>
+    <fm-icon name="home" size="28" color="#ff383c"></fm-icon>
+    <fm-icon name="home" size="28" color="#9333ea"></fm-icon>
+  </div>
+  <p>Without a <code>color</code>, the icon inherits the surrounding text colour.</p>
+
+  <!-- 5. Accessibility: label gives the icon an accessible name;
+       without one it is decorative and hidden from screen readers. -->
+  <h2>5. Accessibility (<code>label</code>)</h2>
+  <div class="row">
+    <fm-icon name="heart" size="32" color="#ff383c" label="Favourite"></fm-icon>
+    <fm-icon name="heart" size="32"></fm-icon>
+  </div>
+  <p>
+    The first heart has <code>label="Favourite"</code>, so screen readers announce
+    it. The second has no label and is decorative.
+  </p>
+</body>
+</html>

@@ -7,6 +7,7 @@ All run commands below are copy-pasteable from the repository root.
 | Example | Framework | Package used | Shows | Run |
 | --- | --- | --- | --- | --- |
 | [Plain HTML](plain-html/README.md) | None | SVG files from the fmicon CDN (no package) | Zero-build SVG icons from the CDN, sized with `width`/`height`, coloured with CSS filters | `cd examples/plain-html && npx serve .` |
+| [Web Component](web-component/README.md) | None (custom element) | `fmicon` (`<fm-icon>` element, loaded from this repo) | Zero-build `<fm-icon>` element, `name`/`variant`/`size`/`color`/`label` attributes | `npx serve .` then open `/examples/web-component/` |
 | [React](react/README.md) | React + Vite | `fmicon-react` | Named imports, `size`/`color`/`variant`/`title` props, text colour, `aria-label`, swapping icons with state | `cd examples/react && npm install && npm run dev` |
 | [React + TypeScript](react-typescript/README.md) | React + TypeScript + Vite | `fmicon-react` | Typed icon map (`FMIcon`), `IconVariant` style list, strict `tsconfig.json`, `npm run typecheck` | `cd examples/react-typescript && npm install && npm run dev` |
 | [SolidJS](solid/README.md) | SolidJS + Vite | `fmicon` | `toSvg()` in a small `Icon` component, sizes/colours/variants/titles, icon-only button, style picker | `cd examples/solid && npm install && npm run dev` |
@@ -36,7 +37,7 @@ Most examples need [Node.js](https://nodejs.org) and `npm`. Some examples need a
 
 The exceptions are:
 
-- Plain HTML needs only a web browser. The `npx serve .` command above serves it locally; you can also open `examples/plain-html/index.html` directly in a browser.
+- Plain HTML and Web Component need only a web browser (Web Component also needs network access, as the element loads icons from the CDN). The `npx serve .` command above serves it locally; you can also open `examples/plain-html/index.html` directly in a browser.
 - Django needs Python and Django 5 or newer, which the run command above installs with `pip`.
 - HTMX needs only Node.js. It has no dependencies to install, but the browser needs network access to load the HTMX library from its CDN.
 
