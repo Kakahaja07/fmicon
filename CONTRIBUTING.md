@@ -114,6 +114,7 @@ Open http://localhost:3000. The page reloads on its own when you save a file.
 | Page sections and parts | `src/components/` |
 | Icon page and library articles | `scripts/data/`, `src/content/iconArticle.ts`, `src/content/libraryArticle.ts` |
 | The npm packages | `scripts/build-packages.mjs` and `packages/<name>/runtime/` |
+| The framework examples | `examples/<example>/` — see the [examples index](examples/README.md) for every example and how to run it |
 | The README pictures | `scripts/build-readme-assets.mjs` |
 
 ```text
@@ -124,6 +125,7 @@ fmicon/
 │   ├── routes/       one file per page
 │   └── styles/       colours, fonts and other design tokens
 ├── packages/         the npm packages: core, react, vue, svelte, react-native, svg
+├── examples/         one small example per framework — index in examples/README.md
 ├── scripts/          the build scripts behind the npm run commands
 └── public/           images and files served as they are
 ```
