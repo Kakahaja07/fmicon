@@ -4,7 +4,7 @@ A minimal, zero-build example showing the `<fm-icon>` custom element in plain HT
 
 ## What it shows
 
-- Registering the element with one script tag. This example loads it from this repository (`../../packages/core/runtime/element.js`) so it runs from a fresh clone; in your own project, load the published element instead:
+- Registering the element with one script tag. This example loads it from this repository (`../../packages/core/runtime/element.js`) so it runs from a fresh clone; in your own project, load the published element instead (from the next release — `fmicon@1.4.1` does not include it yet):
   ```html
   <script type="module" src="https://cdn.jsdelivr.net/npm/fmicon/dist/element.js"></script>
   ```
