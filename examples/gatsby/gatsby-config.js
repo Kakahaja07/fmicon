@@ -6,11 +6,3 @@ module.exports = {
   },
   plugins: [],
 };
-
-
-
-
-
-
-
-
