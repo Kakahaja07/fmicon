@@ -1,0 +1,32 @@
+---
+sidebar_position: 1
+---
+
+import { Home, Heart, SearchNormal, Notification, Setting2, Star } from 'fmicon-react';
+
+# fmicon in Docusaurus
+
+Icons are React components, so MDX pages can import them directly:
+
+<div className="icon-row">
+  <Home size={28} title="Home" />
+  <Heart variant="bold" size={28} color="#e11d48" title="Favourite" />
+  <SearchNormal size={28} title="Search" />
+  <Notification size={28} title="Notifications" />
+  <Setting2 size={28} title="Settings" />
+  <Star variant="bulk" size={28} color="#f59e0b" title="Starred" />
+</div>
+
+Inline icons work too: <Home size={18} /> home, <Heart variant="bold" size={18} color="#e11d48" /> favourite.
+
+## Sizes and styles
+
+<Star size={16} /> <Star size={24} /> <Star size={32} /> <Star size={48} />
+
+<Heart variant="linear" size={28} /> <Heart variant="outline" size={28} /> <Heart variant="bold" size={28} /> <Heart variant="bulk" size={28} />
+
+## Dark mode
+
+Toggle the colour mode in the navbar: icons without an explicit `color`
+inherit the text colour, so they stay visible in both modes. The heart in
+the navbar (top right) is a custom navbar item rendering an fmicon icon.
