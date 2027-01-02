@@ -490,7 +490,9 @@ Every icon understands the same few settings.
 | `strokeWidth` | How thick the lines are (line styles only) | `strokeWidth={1}` | `1.5` |
 | `title` | A name screen readers say out loud ([when to use it](docs/accessibility.md)) | `title="Home"` | None |
 
-**Accessibility:** an icon with no name is decorative (`aria-hidden="true"`), which is right when visible text already says the same thing. Give a standalone icon a `title`, and name icon-only buttons on the button itself. The [accessible icons guide](docs/accessibility.md) has copy-paste examples for React, Vue, Svelte and plain SVG.  `toSvg` escapes every attribute value (`&`, `"`, `<`, `>`), the title and the colour, so they cannot inject markup. Extra `attrs` must have plain XML attribute names; event handler names such as `onload` or `onclick` are refused with an error. A `href` or `xlink:href` value that starts with `javascript:`, `vbscript:` or `data:text/html` is refused the same way.
+**Accessibility:** an icon with no name is decorative (`aria-hidden="true"`), which is right when visible text already says the same thing. Give a standalone icon a `title`, and name icon-only buttons on the button itself. The [accessible icons guide](docs/accessibility.md) has copy-paste examples for React, Vue, Svelte and plain SVG.
+
+`toSvg` escapes every attribute value (`&`, `"`, `<`, `>`), the title and the colour, so they cannot inject markup. Extra `attrs` must have plain XML attribute names; event handler names such as `onload` or `onclick` are refused with an error. A `href` or `xlink:href` value that starts with `javascript:`, `vbscript:` or `data:text/html` is refused the same way.
 
 Icon names follow the web address of the icon. For example, the icon at `fmicon.dev/icons/linear/arrow-circle-right` is called `ArrowCircleRight`. See [Icon names](#icon-names) for the full rules.
 
