@@ -1,0 +1,14 @@
+/* Icons inherit the text colour, so they stay visible in dark mode.
+   Align them with the surrounding text in Markdown. */
+.vp-doc svg {
+  display: inline-block;
+  vertical-align: -0.2em;
+}
+
+.icon-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin: 16px 0;
+}
