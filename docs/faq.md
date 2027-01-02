@@ -29,7 +29,7 @@ No, as long as you import icons by name, like `import { Home, Heart } from "fmic
 Pass `size` and `color`, like `<Home size={32} color="#1265ec" />`. With no `color`, an icon takes the text colour of the element around it, so CSS and Tailwind classes like `text-blue-600` colour it too. The line styles also take `strokeWidth`. See [Options](../README.md#options).
 
 **How do I pick a style?**
-Pass `variant`, like `variant="bold"`. There are 9 styles: linear (the default), outline, bold, bulk, twotone, broken, glass, duotone and color, plus glass-light for glass icons on light backgrounds. See [The 9 styles](../README.md#the-9-styles).
+Pass `variant`, like `variant="bold"`. There are 9 styles: linear (the default), outline, bold, bulk, twotone, broken, glass, duotone and color, plus glass-light for glass icons on light backgrounds. See [The 9 styles](../README.md#the-9-styles). The [icon styles glossary](styles-glossary.md) compares all 9 styles side by side.
 
 **Why doesn't `color` change a glass or color icon?**
 Those styles have their own colours by design. Use the other styles when an icon should follow your theme.

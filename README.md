@@ -411,6 +411,8 @@ The same holds for `fmicon-vue`, `fmicon-svelte` and `fmicon-react-native`, whic
 
 Every icon has the same shape in all 9 styles. Only the look changes.
 
+New to the styles? The [icon styles glossary](docs/styles-glossary.md) shows the same icons in all 9 styles, with guidance on minimum readable sizes and background and contrast cautions.
+
 | Style | What it looks like | Good for |
 |---|---|---|
 | [Linear](https://fmicon.dev/icons) | Thin, clean lines | Menus and buttons |
