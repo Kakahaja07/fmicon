@@ -1,0 +1,11 @@
+/* fmicon icons inherit the surrounding text colour (currentColor),
+   so they stay visible when Docusaurus switches to dark mode. */
+.markdown svg {
+  vertical-align: -0.15em;
+}
+.icon-row {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin: 1rem 0;
+}
