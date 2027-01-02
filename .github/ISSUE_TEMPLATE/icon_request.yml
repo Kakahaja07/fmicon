@@ -3,11 +3,39 @@ description: Need an icon fmicon doesn't have yet? Tell us about it.
 title: "[Icon request]: "
 labels: ["icon request"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the request! Please search the [icon catalogue](https://fmicon.dev/icons)
+        and the open issues first — if someone already asked for this icon, add a 👍
+        to their issue instead.
   - type: input
     id: icon
     attributes:
       label: The icon you need
+      description: The name or concept, in a few words.
       placeholder: "a shopping basket / a QR code"
+    validations:
+      required: true
+  - type: dropdown
+    id: styles
+    attributes:
+      label: Which styles do you need it in?
+      description: Pick every style you would use. If you're not sure, pick "Not sure".
+      multiple: true
+      options:
+        - All styles
+        - linear
+        - outline
+        - bold
+        - bulk
+        - twotone
+        - broken
+        - glass
+        - glass-light
+        - duotone
+        - color
+        - Not sure
     validations:
       required: true
   - type: textarea
@@ -17,9 +45,16 @@ body:
       description: This helps us draw it the right way and pick the right name.
     validations:
       required: true
-  - type: input
+  - type: textarea
     id: reference
     attributes:
-      label: A link to a similar icon
-      description: Optional, if you have one.
+      label: Reference links or sketches
+      description: Optional. Link to a similar icon, or drag a picture or sketch here if you have one.
       placeholder: "https://…"
+  - type: checkboxes
+    id: searched
+    attributes:
+      label: Before you submit
+      options:
+        - label: I searched the icon catalogue and the existing issues, and this icon isn't there yet.
+          required: true
