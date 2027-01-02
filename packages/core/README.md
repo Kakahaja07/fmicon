@@ -51,7 +51,7 @@ getIconNames("security"); // only the names in the security category
 
 ## Web component
 
-Import `fmicon/element` once, or load it from a CDN (`https://cdn.jsdelivr.net/npm/fmicon@1.4.1/dist/element.js`), then use `<fm-icon>`:
+Import `fmicon/element` once, or load it from a CDN (`https://cdn.jsdelivr.net/npm/fmicon/dist/element.js`), then use `<fm-icon>` (the element ships in the next release; it is not in `fmicon@1.4.1`):
 
 ```html
 <fm-icon name="home"></fm-icon>
