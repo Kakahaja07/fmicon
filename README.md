@@ -159,10 +159,10 @@ document.body.insertAdjacentHTML("afterbegin", sprite);
 
 ### The `<fm-icon>` web component (no build step)
 
-Load the element from a CDN and use `<fm-icon>` in plain HTML or any framework:
+Use `<fm-icon>` in plain HTML or any framework. The element ships in the next release — it is not in the published `fmicon@1.4.1` package yet, so the CDN and `fmicon/element` forms below start working once that release is out. Until then, load it from a checkout of this repository (`packages/core/runtime/element.js`), as the [web component example](examples/web-component/README.md) does.
 
 ```html
-<script type="module" src="https://cdn.jsdelivr.net/npm/fmicon@1.4.1/dist/element.js"></script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/fmicon/dist/element.js"></script>
 
 <fm-icon name="home"></fm-icon>
 <fm-icon name="heart" size="32" color="#ff383c" label="Favourite"></fm-icon>
