@@ -496,7 +496,7 @@ Every icon understands the same few settings.
 | `size` | How big the icon is, in pixels | `size={32}` | `24` |
 | `variant` | Which of the 9 styles to use | `variant="bold"` | `"linear"` |
 | `color` | The icon's colour | `color="#1265ec"` | Same as your text |
-| `strokeWidth` | How thick the lines are (line styles only) | `strokeWidth={1}` | `1.5` |
+| `strokeWidth` | How thick the lines are (line styles only), a number from `0` to `10` | `strokeWidth={1}` | `1.5` |
 | `title` | A name screen readers say out loud ([when to use it](docs/accessibility.md)) | `title="Home"` | None |
 
 **Accessibility:** an icon with no name is decorative (`aria-hidden="true"`), which is right when visible text already says the same thing. Give a standalone icon a `title`, and name icon-only buttons on the button itself. The [accessible icons guide](docs/accessibility.md) has copy-paste examples for React, Vue, Svelte and plain SVG.
