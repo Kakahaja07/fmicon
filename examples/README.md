@@ -21,6 +21,7 @@ All run commands below are copy-pasteable from the repository root.
 | [SvelteKit](sveltekit/README.md) | SvelteKit 3 + Vite | `fmicon` + `fmicon-svelte` | `Icon` from `fmicon-svelte` with icon data from `fmicon`, sizes/colours/variants/titles, SSR, style picker | `cd examples/sveltekit && npm install && npm run dev` |
 | [Vanilla JS](vanilla/README.md) | Plain JavaScript + Vite | `fmicon` | `toSvg()` helper, named imports, text colour, swapping icon/style on click | `cd examples/vanilla && npm install && npm run dev` |
 | [Tailwind CSS](tailwind/README.md) | React + Vite + Tailwind v4 | `fmicon-react` | `size-*`/`text-*` classes, `group-hover:`, `aria-[current=page]:`, `dark:` mode | `cd examples/tailwind && npm install && npm run dev` |
+| [Gatsby](gatsby/README.md) | Gatsby | `fmicon-react` | Icons at several sizes/styles/colours, SSR-safe build verified | `cd examples/gatsby && npm install && npm run develop` |
 | [Next.js](nextjs/README.md) | Next.js App Router | `fmicon-react` | Server component and client component rendering, `size`/`color`/`variant`/`title`, stroke widths | `cd examples/nextjs && npm install && npm run dev` |
 | [Remix](remix/README.md) | Remix 2 + Vite | `fmicon-react` | Icons in a route, server rendering, sizes/colours/variants/titles, style picker | `cd examples/remix && npm install && npm run dev` |
 | [Astro](astro/README.md) | Astro | `fmicon` | Inline SVG at build time with `toSvg()`, `size`/`color`/`variant`/`title`, stroke widths, titles | `cd examples/astro && npm install && npm run dev` |
